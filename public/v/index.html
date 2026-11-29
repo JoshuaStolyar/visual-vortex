@@ -1320,7 +1320,7 @@ document.addEventListener('click',e=>{ const t=e.target.closest('.thumb[data-g]'
 /* ================= 3D space ================= */
 const canvas = $('#space');
 const renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setClearColor(0x0b0504);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 3000);
@@ -1435,7 +1435,7 @@ P.forEach((cfg,i) => {
     orbiters=new THREE.Group(); orbiters.rotation.x=.38; g.add(orbiters);
     const tl=new THREE.TextureLoader(); tl.setCrossOrigin('anonymous');
     thumbs.forEach(([, , src],k) => {
-      const tex=tl.load(src); tex.colorSpace=THREE.SRGBColorSpace;
+      const tex=tl.load(src); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
       const m=new THREE.Mesh(new THREE.PlaneGeometry(4.4,2.475),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide,transparent:true}));
       const a=k/thumbs.length*Math.PI*2; m.userData.a=a; orbiters.add(m);
     });
@@ -1445,16 +1445,16 @@ P.forEach((cfg,i) => {
 
 /* faces (creators) or logos (brands) orbiting the Origin planet */
 const orbit0=new THREE.Group(); planets[0].g.add(orbit0); orbit0.rotation.set(.5,0,-.18);
-const logoTex=(src,name)=>{ const c=document.createElement('canvas'); c.width=256; c.height=330; const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
-  const im=new Image(); im.onload=()=>{ const x=c.getContext('2d');
+const logoTex=(src,name)=>{ const c=document.createElement('canvas'); c.width=512; c.height=660; const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
+  const im=new Image(); im.onload=()=>{ const x=c.getContext('2d'); x.scale(2,2); x.imageSmoothingQuality='high';
     x.fillStyle='rgba(12,26,48,.85)'; x.beginPath(); x.arc(128,128,124,0,Math.PI*2); x.fill();
     x.save(); x.beginPath(); x.arc(128,128,110,0,Math.PI*2); x.clip(); const sc=Math.max(220/im.width,220/im.height); x.drawImage(im,128-im.width*sc/2,128-im.height*sc/2,im.width*sc,im.height*sc); x.restore();
     x.lineWidth=9; x.strokeStyle='#7cc0ff'; x.beginPath(); x.arc(128,128,116,0,Math.PI*2); x.stroke();
     if(name){ x.font='700 40px "Space Grotesk", Inter, sans-serif'; x.textAlign='center'; const w=x.measureText(name).width+36;
       x.fillStyle='rgba(8,4,2,.82)'; x.beginPath(); x.roundRect(128-w/2,272,w,52,26); x.fill(); x.fillStyle='#fff'; x.fillText(name,128,312); }
     t.needsUpdate=true; }; im.src=src; return t; };
-const circTex=src=>{ const c=document.createElement('canvas'); c.width=c.height=256; const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace;
-  const im=new Image(); im.onload=()=>{ const x=c.getContext('2d'); x.save(); x.beginPath(); x.arc(128,128,118,0,Math.PI*2); x.clip();
+const circTex=src=>{ const c=document.createElement('canvas'); c.width=c.height=512; const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
+  const im=new Image(); im.onload=()=>{ const x=c.getContext('2d'); x.scale(2,2); x.imageSmoothingQuality='high'; x.save(); x.beginPath(); x.arc(128,128,118,0,Math.PI*2); x.clip();
     const sc=Math.max(236/im.width,236/im.height); x.drawImage(im,128-im.width*sc/2,128-im.height*sc/2,im.width*sc,im.height*sc); x.restore();
     x.lineWidth=10; x.strokeStyle=document.body.classList.contains('path-brand')?'#7cc0ff':'#ffb46b'; x.beginPath(); x.arc(128,128,118,0,Math.PI*2); x.stroke(); t.needsUpdate=true; }; im.src=src; return t; };
 const ORB={ creator:['yt/tyler.jpg','yt/his.jpg','yt/her.jpg','yt/joyce.jpg','yt/isaac.jpg','yt/megabuilds.jpg','yt/dillon.jpg','yt/tomas.jpg','yoeatz.jpg','dylancarey.jpg'],
@@ -1492,7 +1492,7 @@ const intro=new THREE.Group(); intro.position.set(0,4,165); scene.add(intro);
   const orbit=new THREE.Group(); orbit.rotation.x=.42; orbit.rotation.z=-.12; intro.add(orbit); intro.userData.orbit=orbit;
   const tl=new THREE.TextureLoader(); tl.setCrossOrigin('anonymous');
   const srcs=gallery.map(g=>g[2]);
-  srcs.forEach((src,k)=>{ const tex=tl.load(src); tex.colorSpace=THREE.SRGBColorSpace;
+  srcs.forEach((src,k)=>{ const tex=tl.load(src); tex.colorSpace=THREE.SRGBColorSpace; tex.anisotropy=8;
     const m=new THREE.Mesh(new THREE.PlaneGeometry(12.5,7.03),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide,transparent:true}));
     m.userData.g=k; m.userData.a=k/srcs.length*Math.PI*2; m.userData.r=60+(k%3)*7; m.userData.y=((k*37)%11-5)*.9; orbit.add(m); });
 }
@@ -1507,7 +1507,7 @@ addEventListener('pointerup',e=>{ if(!grab) return; const g=grab; grab=null; if(
 
 /* ===== first-person hands + cockpit controls (own transparent canvas above the cockpit frame) ===== */
 const HC=document.createElement('canvas'); HC.id='hands'; document.body.appendChild(HC);
-const hr=new THREE.WebGLRenderer({canvas:HC,alpha:true,antialias:true}); hr.setPixelRatio(Math.min(devicePixelRatio,1.5)); hr.setClearColor(0x000000,0); hr.outputColorSpace=THREE.SRGBColorSpace;
+const hr=new THREE.WebGLRenderer({canvas:HC,alpha:true,antialias:true}); hr.setPixelRatio(Math.min(devicePixelRatio,2)); hr.setClearColor(0x000000,0); hr.outputColorSpace=THREE.SRGBColorSpace;
 const hs=new THREE.Scene(), hc=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.05,50);
 const hsize=()=>{ hr.setSize(innerWidth,innerHeight,false); hc.aspect=innerWidth/innerHeight; hc.updateProjectionMatrix(); }; hsize(); addEventListener('resize',hsize);
 hs.add(new THREE.HemisphereLight(0xfff1e6,0x1a0d08,1.6));
