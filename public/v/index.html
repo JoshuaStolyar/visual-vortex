@@ -931,6 +931,33 @@ body.path-brand .c-only{display:none} body:not(.path-brand) .b-only{display:none
   .arrow{display:none}
 }
 @media (max-width:760px){#story .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#story .stat{padding:14px 10px}#story .stat b{font-size:24px}#story .stat span{font-size:9px;letter-spacing:.08em}.reach{display:inline-block;margin-top:6px}.nav{max-width:calc(100vw - 24px)}}
+
+/* ===== color pass v1 (11-28): neutral base, orange only for buttons + key numbers ===== */
+:root{
+  --bg:#08080a; --ink:#f5f3f1; --mute:#a9a5a2; --dim:#6f6c6a;
+  --accent2:#ddd6cf;
+  --glass:rgba(22,21,24,.58); --edge:rgba(255,255,255,.08); --edge2:rgba(255,255,255,.16);
+}
+.grad{background:linear-gradient(100deg,#fff 0%,#fff 45%,#ffd9bd 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kicker,.planet-tag{color:var(--mute)}
+.stat{border-color:var(--edge)}
+.stat b{color:var(--accent)}
+body.path-brand .stat b{color:#7cc0ff}
+/* intro + launch + cockpit + choice: same neutral treatment */
+.logo{text-shadow:0 0 50px rgba(255,255,255,.12)}
+.l-status,.snd,.trustchip{background:rgba(18,17,20,.6)}
+.faces img{border-color:#121114}
+.lhint{color:var(--mute);background:rgba(10,10,12,.6)}
+.count span{text-shadow:0 0 70px rgba(255,140,60,.55),0 4px 30px rgba(0,0,0,.8)}
+.count .call{background:rgba(10,10,12,.72);border-color:rgba(255,255,255,.16)}
+.pit .edge{stroke:rgba(255,255,255,.14)}
+.pit.thrust .edge{stroke:rgba(255,160,90,.55)}
+.pit .seam{stroke:rgba(255,255,255,.06)}
+.hudtop{color:rgba(255,255,255,.55);background:rgba(10,10,12,.55);border-color:rgba(255,255,255,.12)}
+.ctag{background:rgba(10,10,12,.82);border-color:rgba(255,255,255,.22);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.ctag::after{background:rgba(255,255,255,.35)}
+.ctag b{color:var(--mute)}
+/* ===== end color pass ===== */
 </style>
 </head>
 <body class="locked">
@@ -962,7 +989,7 @@ body.path-brand .c-only{display:none} body:not(.path-brand) .b-only{display:none
 <div class="pit" id="pit">
   <svg class="frame" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
     <defs>
-      <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1612"/><stop offset=".12" stop-color="#120d0a"/><stop offset=".7" stop-color="#0b0806"/><stop offset="1" stop-color="#050302"/></linearGradient>
+      <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17161a"/><stop offset=".12" stop-color="#0f0e12"/><stop offset=".7" stop-color="#0a090c"/><stop offset="1" stop-color="#040406"/></linearGradient>
     </defs>
     <path class="hull" fill-rule="evenodd" d="M0 0H1600V900H0Z
       M96 190 L470 128 L468 598 L128 566 Z
@@ -1321,7 +1348,7 @@ document.addEventListener('click',e=>{ const t=e.target.closest('.thumb[data-g]'
 const canvas = $('#space');
 const renderer = new THREE.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setClearColor(0x0b0504);
+renderer.setClearColor(0x08080a);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 3000);
 scene.add(camera);
