@@ -957,6 +957,14 @@ body.path-brand .stat b{color:#7cc0ff}
 .ctag{background:rgba(10,10,12,.82);border-color:rgba(255,255,255,.22);box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .ctag::after{background:rgba(255,255,255,.35)}
 .ctag b{color:var(--mute)}
+/* sound button = standard speaker icon */
+.snd{width:40px;height:40px;padding:0;justify-content:center;border-radius:50%;color:var(--ink)}
+.snd:hover{border-color:var(--edge2)}
+.snd .x{display:none}
+.snd.off{color:var(--mute)}
+.snd.off .waves{display:none}.snd.off .x{display:inline}
+.l-right{padding-right:50px}
+.snd{position:fixed;right:28px;top:calc(clamp(14px,2.4vh,24px) - 5px);z-index:60;width:40px;height:40px;background:rgba(18,17,20,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--edge2)}
 /* ===== end color pass ===== */
 </style>
 </head>
@@ -970,7 +978,6 @@ body.path-brand .stat b{color:#7cc0ff}
     <div class="l-brand">Visual Vortex</div>
     <button class="draft" id="recBtn" title="Draft tools: record voice">Draft · local only</button>
     <div class="l-right">
-      <button class="snd" id="sndBtn" aria-label="Sound"><span class="eq"><i></i><i></i><i></i></span><b id="sndLbl">Sound on</b></button>
       <div class="l-status"><span class="live"></span>2 spots open this month</div>
     </div>
   </div>
@@ -986,6 +993,7 @@ body.path-brand .stat b{color:#7cc0ff}
     <div class="trustchip rise" style="--d:1.25s"><div class="faces" id="faces"></div><span>Trusted by <b>72+ creators</b></span></div>
   </div>
 </div>
+<button class="snd" id="sndBtn" aria-label="Mute sound" title="Mute sound"><svg class="spk" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><g class="waves"><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></g><g class="x"><path d="m16 9 6 6"/><path d="m22 9-6 6"/></g></svg><b id="sndLbl" hidden></b></button>
 <div class="pit" id="pit">
   <svg class="frame" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
     <defs>
@@ -1789,7 +1797,7 @@ const FX={
     if(rumble) setTimeout(()=>{ rumble.gain.setTargetAtTime(1,T(),.3); rumbleF.frequency.setTargetAtTime(900,T(),.4); },d*400); },
 };
 function playFX(k){ if(muted||!FX[k]) return; const d=VOICE[k]?VOICE[k].duration:.8; FX[k](d); }
-$('#sndBtn').onclick=()=>{ muted=!muted; $('#sndBtn').classList.toggle('off',muted); $('#sndLbl').textContent=muted?'Sound off':'Sound on'; if(master) master.gain.value=muted?0:.75; if(audio.vout) audio.vout.gain.value=muted?0:1.6; if(muted&&'speechSynthesis' in window) speechSynthesis.cancel(); };
+$('#sndBtn').onclick=()=>{ muted=!muted; $('#sndBtn').classList.toggle('off',muted); $('#sndBtn').title=$('#sndBtn').ariaLabel=muted?'Turn sound on':'Mute sound'; if(master) master.gain.value=muted?0:.75; if(audio.vout) audio.vout.gain.value=muted?0:1.6; if(muted&&'speechSynthesis' in window) speechSynthesis.cancel(); };
 
 /* ---- record your own voice (draft only, saves via tools/voice_server.py) ---- */
 {
