@@ -77,6 +77,11 @@
         history.replaceState(null, "", location.pathname);
         return location.replace(url + safe(hash.get("next")));
       }
+      // A fresh login link always wins over an old remembered one (that one may have expired).
+      if (rest === "/api/auth/link" && new URLSearchParams(location.search).get("t")) {
+        store.set(null);
+        return location.replace(url + rest + location.search);
+      }
       const saved = store.get();
       if (saved && /^[A-Za-z0-9._-]{20,300}$/.test(saved)) return location.replace(`${url}/api/auth/link?r=1&t=${encodeURIComponent(saved)}&next=${encodeURIComponent(rest + location.search)}`);
       location.replace(url + rest + location.search + location.hash);
