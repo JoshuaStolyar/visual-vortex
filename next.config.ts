@@ -5,7 +5,11 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       // The homepage is the "Enter the Vortex" site in public/v (static HTML + three.js).
-      beforeFiles: [{ source: '/', destination: '/v/index.html' }],
+      beforeFiles: [
+        { source: '/', destination: '/v/index.html' },
+        // Private pitch pages: /potential/<client> (static HTML in public/potential/<client>/).
+        { source: '/potential/:slug', destination: '/potential/:slug/index.html' },
+      ],
       afterFiles: [
         { source: '/p', destination: '/p.html' },
         { source: '/p/:path*', destination: '/p.html' },
