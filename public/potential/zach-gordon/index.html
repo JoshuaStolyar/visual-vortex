@@ -491,10 +491,16 @@ body.editing .proj{grid-template-columns:1fr}
     </div>
     <div class="card reveal dl">
       <div class="dtag">New channel</div><h3>Reaction</h3>
+      <div class="slab">Equity</div>
       <div class="split" data-you="80" data-us="20"><div class="you">You 80</div><div class="us">20</div></div>
+      <div class="slab">Profit</div>
+      <div class="split" data-you="75" data-us="25"><div class="you">You 75</div><div class="us">25</div></div>
     </div>
     <div class="card reveal dl">
       <div class="dtag">Syndication</div><h3>Spotify &amp; comps</h3>
+      <div class="slab">Equity</div>
+      <div class="split" data-you="75" data-us="25"><div class="you">You 75</div><div class="us">25</div></div>
+      <div class="slab">Profit</div>
       <div class="split" data-you="75" data-us="25"><div class="you">You 75</div><div class="us">25</div></div>
     </div>
   </div>
@@ -534,17 +540,18 @@ body.editing .proj{grid-template-columns:1fr}
   <div class="chans" style="margin-bottom:16px">
     <div class="card reveal ch" data-k="main">
       <div class="chimg"><img src="/potential/zach-gordon/img/xS_j5HkiVWE.jpg" alt=""><span class="ctag2" style="background:#d28e05">Main channel</span></div>
-      <div class="chb"><div class="miles" data-k="main"></div><div class="chartbox mini" id="mc-main"></div><button class="mbm" data-k="main">See month by month</button><div class="mtab" data-k="main"></div></div>
+      <div class="chb"><div class="miles" data-k="main"></div><div class="chartbox mini" id="mc-main"></div><button class="mbm" data-k="main">See the numbers</button><div class="mtab" data-k="main"></div></div>
     </div>
     <div class="card reveal ch" data-k="reaction">
       <div class="chimg"><img src="/potential/zach-gordon/img/r-d5xlHHY1rQg.jpg" alt=""><span class="ctag2" style="background:#338ced">Reaction</span></div>
-      <div class="chb"><div class="miles" data-k="reaction"></div><div class="chartbox mini" id="mc-reaction"></div><button class="mbm" data-k="reaction">See month by month</button><div class="mtab" data-k="reaction"></div></div>
+      <div class="chb"><div class="miles" data-k="reaction"></div><div class="chartbox mini" id="mc-reaction"></div><button class="mbm" data-k="reaction">See the numbers</button><div class="mtab" data-k="reaction"></div></div>
     </div>
     <div class="card reveal ch" data-k="synd">
       <div class="chimg spotimg"><div class="wave" aria-hidden="true"></div><span class="ctag2" style="background:#00a888">Syndication · Spotify &amp; comps</span></div>
-      <div class="chb"><div class="miles" data-k="synd"></div><div class="chartbox mini" id="mc-synd"></div><button class="mbm" data-k="synd">See month by month</button><div class="mtab" data-k="synd"></div></div>
+      <div class="chb"><div class="miles" data-k="synd"></div><div class="chartbox mini" id="mc-synd"></div><button class="mbm" data-k="synd">See the numbers</button><div class="mtab" data-k="synd"></div></div>
     </div>
   </div>
+  <p class="assume reveal" style="margin:0 0 14px;font-size:14px;color:#a9a5a2">Months are counted from launch, assuming we start right away and the channels are monetized from day one. Every number is estimated revenue per month at that point. RPM assumptions: main ~$12, reaction ~$10, compilations ~$20 (3-hour videos), climbing to $30–35 by the end of the year. December runs much higher, around $15–20 and possibly $25, because ad rates peak for the holidays.</p>
   <div class="proj">
     <div class="card reveal">
       <div class="lg"><span><i style="background:var(--s-main)"></i>Main</span><span><i style="background:var(--s-reaction)"></i>Reaction</span><span><i style="background:var(--s-spotify)"></i>Spotify</span><span><i style="background:var(--s-comps)"></i>Compilations</span></div>
@@ -555,8 +562,8 @@ body.editing .proj{grid-template-columns:1fr}
     <div class="card reveal">
       <div class="lbl" style="color:var(--mute);font-size:14px">Your take-home in <b id="mName">month 6</b></div>
       <div class="hero-num" id="takeHome">$0<small>/mo</small></div>
-      <input class="slider" type="range" min="1" max="12" value="6" id="mSlide">
-      <div class="mlabel"><span>Jan</span><span>Dec</span></div>
+      <input class="slider" type="range" min="1" max="5" value="3" id="mSlide">
+      <div class="mlabel"><span>Month 1</span><span>Month 12</span></div>
       <div class="streams" id="streams"></div>
       <p class="assume" id="assume"></p>
     </div>
@@ -666,10 +673,11 @@ body.editing .proj{grid-template-columns:1fr}
 
 <script>
 /* ---------- data ---------- */
-const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const M = ["Month 1","Month 3","Month 6","Month 9","Month 12"];
+const QN = ["month 1","month 3","month 6","month 9","month 12"];
 // Expected monthly views (reaction, comps) and Spotify $ per month, months 1-12 from launch.
 const P = {
-  reaction:{label:"Reaction",color:"#338ced",you:.8,rpm:{low:4,exp:5,high:7},
+  reaction:{label:"Reaction",color:"#338ced",you:.75,rpm:{low:4,exp:5,high:7},
     views:[120e3,300e3,600e3,900e3,1.2e6,1.5e6,1.8e6,2.1e6,2.4e6,2.7e6,3.0e6,3.3e6],mult:{low:.5,exp:1,high:1.8}},
   comps:{label:"Compilations",color:"#e76624",you:.75,rpm:{low:2.5,exp:3,high:4},
     views:[0,50e3,200e3,500e3,900e3,1.4e6,2.0e6,2.6e6,3.2e6,3.8e6,4.4e6,5.0e6],mult:{low:.45,exp:1,high:1.8}},
@@ -729,7 +737,7 @@ document.querySelectorAll(".split").forEach(s=>dio.observe(s));
 
 /* ---------- projections editor (?edit) ---------- */
 function drawProjEditor(){const box=document.getElementById("projEd");if(!box||!PJ)return;
-  box.innerHTML=`<div class="edh" style="margin-top:16px">Edit ${CASE==="low"?"low":CASE==="exp"?"expected":"high"} case · gross $ per month</div><div class="pe-tab"><table><tr><th></th>${M.map(m=>`<th>${m}</th>`).join("")}</tr>${ORDER.map(k=>`<tr><td>${P[k].label}</td>${M.map((_,i)=>`<td><input data-k="${k}" data-i="${i}" value="${PJ.cases[k][CASE][i]}"></td>`).join("")}</tr>`).join("")}</table></div><button class="edsave">Save</button><span class="edmsg"></span>`;
+  box.innerHTML=`<div class="edh" style="margin-top:16px">Edit ${CASE==="low"?"low":CASE==="exp"?"expected":"high"} case · gross $ per month at each point</div><div class="pe-tab"><table><tr><th></th>${M.map(m=>`<th>${m}</th>`).join("")}</tr>${ORDER.map(k=>`<tr><td>${P[k].label}</td>${M.map((_,i)=>`<td><input data-k="${k}" data-i="${i}" value="${PJ.cases[k][CASE][i]}"></td>`).join("")}</tr>`).join("")}</table></div><button class="edsave">Save</button><span class="edmsg"></span>`;
   box.querySelectorAll("input").forEach(inp=>inp.onchange=()=>{PJ.cases[inp.dataset.k][CASE][+inp.dataset.i]=+inp.value.replace(/[$,\s]/g,"")||0;drawProj();if(typeof drawChannels==="function")drawChannels()});
   box.querySelector(".edsave").onclick=()=>save("proj",PJ,box.querySelector(".edmsg"))}
 fetch("/potential/zach-gordon/proj.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{PJ=j;if(document.getElementById("projChart").innerHTML)drawProj();if(typeof drawChannels==="function"&&document.querySelector(".miles").innerHTML)drawChannels();fillKeep&&fillKeep()}).catch(()=>{});
@@ -770,21 +778,21 @@ function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x||1))),f=x/p;ret
 /* ---------- projections ---------- */
 const labels=M.slice();
 function drawProj(){
-  const series=ORDER.map(k=>({name:P[k].label,color:P[k].color,v:P[k].views?P[k].views.map((_,i)=>gross(k,i)):P[k].usd.map((_,i)=>gross(k,i))}));
+  const series=ORDER.map(k=>({name:P[k].label,color:P[k].color,v:M.map((_,i)=>gross(k,i))}));
   chart(document.getElementById("projChart"),{series,labels,stacked:true,tipRows:i=>{let tot=0,you=0;const rows=ORDER.map(k=>{const g=gross(k,i);tot+=g;you+=g*P[k].you;return `<div class="row"><span><i style="background:${P[k].color}"></i>${P[k].label}</span><b>${$(g)}</b></div>`}).reverse().join("");
     return rows+`<div class="row" style="border-top:1px solid rgba(255,255,255,.1);margin-top:4px;padding-top:6px"><span>Total</span><b>${$(tot)}</b></div><div class="row"><span style="color:#ff9c4a">Your share</span><b style="color:#ff9c4a">${$(you)}</b></div>`}});
-  let t=`<table><tr><th>Month</th>${ORDER.map(k=>`<th>${P[k].label}</th>`).join("")}<th>Your share</th></tr>`;
+  let t=`<table><tr><th>When</th>${ORDER.map(k=>`<th>${P[k].label}</th>`).join("")}<th>Your share</th></tr>`;
   labels.forEach((l,i)=>{let you=0;t+=`<tr><td>${l}</td>`+ORDER.map(k=>{const g=gross(k,i);you+=g*P[k].you;return `<td>${$(g)}</td>`}).join("")+`<td>${$(you)}</td></tr>`});
   document.getElementById("projTable").innerHTML=t+"</table>";
   drawTake();
 }
-function drawTake(){const i=+document.getElementById("mSlide").value-1;document.getElementById("mName").textContent=["January","February","March","April","May","June","July","August","September","October","November","December"][i];
+function drawTake(){const i=+document.getElementById("mSlide").value-1;document.getElementById("mName").textContent=QN[i];
   let you=0;const rows=["main","reaction","spotify","comps"].map(k=>{const g=gross(k,i),y=g*P[k].you;you+=y;const s=P[k];
     const sub=`you keep ${Math.round(s.you*100)}%`;
     return `<div class="stream"><i style="background:${s.color}"></i><div class="nm"><b>${s.label}</b><span>${sub}</span></div><div class="g">${$(g)}</div><div class="y">${$(y)}</div></div>`}).join("");
   document.getElementById("streams").innerHTML=`<div class="stream" style="border:0;padding:0 0 4px;font-size:11px;color:#6f6c6a"><span></span><span></span><span class="g">Total</span><span class="y" style="font:600 11px Inter;color:#6f6c6a">Yours</span></div>`+rows;
   animNum(document.getElementById("takeHome"),you);
-  document.getElementById("assume").textContent=`${CASE==="low"?"Low":CASE==="exp"?"Expected":"High"} case. Main shows your 85% of profit. Estimates, not guarantees.`;if(EDIT)drawProjEditor()}
+  document.getElementById("assume").textContent=`${CASE==="low"?"Low":CASE==="exp"?"Expected":"High"} case. Estimated revenue per month at each point. Main shows your 85% of profit. Estimates, not guarantees.`;if(EDIT)drawProjEditor()}
 let anims=new WeakMap();
 function animNum(el,to){const from=anims.get(el)||0;anims.set(el,to);const t0=performance.now();
   (function tick(n){const p=Math.min(1,(n-t0)/600),v=from+(to-from)*(1-Math.pow(1-p,3));el.innerHTML=$(v)+"<small>/mo</small>";if(p<1)requestAnimationFrame(tick)})(t0)}
@@ -912,20 +920,20 @@ setTimeout(()=>{if(/[?&]all/.test(location.search)){document.querySelectorAll(".
   const v=(location.search.match(/demo=(\w+)/)||[])[1];if(v)show(v);const only=(location.search.match(/only=(\w+)/)||[])[1];if(only)document.querySelectorAll("section").forEach(x=>{if(x.id!==only)x.style.display="none";else x.style.paddingTop="40px"})}},0);
 
 /* ---------- v2: deal keep, channel cards, crew ---------- */
-function fillKeep(){const i=5;document.querySelectorAll("[data-keep]").forEach(e=>{const k=e.dataset.keep;
-  const v=k==="reaction"?gross("reaction",i,"exp")*.8:(gross("spotify",i,"exp")+gross("comps",i,"exp"))*.75;e.textContent=$(v)})}
+function fillKeep(){const i=2;document.querySelectorAll("[data-keep]").forEach(e=>{const k=e.dataset.keep;
+  const v=k==="reaction"?gross("reaction",i,"exp")*.75:(gross("spotify",i,"exp")+gross("comps",i,"exp"))*.75;e.textContent=$(v)})}
 fillKeep();
-const CH={main:{label:"Main",color:"#d28e05",you:.85,keys:["main"]},reaction:{label:"Reaction",color:"#338ced",you:.8,keys:["reaction"]},synd:{label:"Spotify & comps",color:"#00a888",you:.75,keys:["spotify","comps"]}};
+const CH={main:{label:"Main",color:"#d28e05",you:.85,keys:["main"]},reaction:{label:"Reaction",color:"#338ced",you:.75,keys:["reaction"]},synd:{label:"Spotify & comps",color:"#00a888",you:.75,keys:["spotify","comps"]}};
 const chG=(k,i,c=CASE)=>CH[k].keys.reduce((t,x)=>t+gross(x,i,c),0);
 const chV=(k,i)=>0;
 function drawChannels(){Object.keys(CH).forEach(k=>{const s=CH[k];
-  const m=[2,5,11].map(i=>{const g=chG(k,i);return `<div><span>${M[i]}</span><b>${$(g*s.you)}</b><em>yours / mo</em></div>`}).join("");
+  const m=[1,2,4].map(i=>{const g=chG(k,i);return `<div><span>${M[i]}</span><b>${$(g*s.you)}</b><em>yours / mo</em></div>`}).join("");
   document.querySelector(`.miles[data-k="${k}"]`).innerHTML=m;
   const exp=M.map((_,i)=>chG(k,i));
   chart(document.getElementById("mc-"+k),{series:[{name:s.label,color:s.color,v:exp}],labels:M,W:420,H:170,
     tipRows:i=>`<div class="row"><span><i style="background:${s.color}"></i>${s.label}</span><b>${$(exp[i])}</b></div><div class="row"><span>Range</span><b>${$(chG(k,i,"low"))}–${$(chG(k,i,"high"))}</b></div>${chV(k,i)?`<div class="row"><span>Views</span><b>${fmtV(chV(k,i))}</b></div>`:""}<div class="row"><span style="color:#ff9c4a">Yours</span><b style="color:#ff9c4a">${$(exp[i]*s.you)}</b></div>`});
-  document.querySelector(`.mtab[data-k="${k}"]`).innerHTML=`<table><tr><th>Month</th>${chV(k,0)||chV(k,5)?"<th>Views</th>":""}<th>Low</th><th>Expected</th><th>High</th><th>Yours (${CASE==="low"?"low":CASE==="exp"?"expected":"high"})</th></tr>`+M.map((m,i)=>`<tr><td>${m}</td>${chV(k,0)||chV(k,5)?`<td>${fmtV(chV(k,i))}</td>`:""}<td>${$(chG(k,i,"low"))}</td><td>${$(chG(k,i,"exp"))}</td><td>${$(chG(k,i,"high"))}</td><td><b>${$(chG(k,i)*s.you)}</b></td></tr>`).join("")+"</table>"})}
-document.querySelectorAll(".mbm").forEach(b=>b.onclick=()=>{const t=document.querySelector(`.mtab[data-k="${b.dataset.k}"]`);const on=t.classList.toggle("on");b.textContent=on?"Hide":"See month by month"});
+  document.querySelector(`.mtab[data-k="${k}"]`).innerHTML=`<table><tr><th>When</th>${chV(k,0)||chV(k,5)?"<th>Views</th>":""}<th>Low</th><th>Expected</th><th>High</th><th>Yours (${CASE==="low"?"low":CASE==="exp"?"expected":"high"})</th></tr>`+M.map((m,i)=>`<tr><td>${m}</td>${chV(k,0)||chV(k,5)?`<td>${fmtV(chV(k,i))}</td>`:""}<td>${$(chG(k,i,"low"))}</td><td>${$(chG(k,i,"exp"))}</td><td>${$(chG(k,i,"high"))}</td><td><b>${$(chG(k,i)*s.you)}</b></td></tr>`).join("")+"</table>"})}
+document.querySelectorAll(".mbm").forEach(b=>b.onclick=()=>{const t=document.querySelector(`.mtab[data-k="${b.dataset.k}"]`);const on=t.classList.toggle("on");b.textContent=on?"Hide":"See the numbers"});
 const chio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){drawChannels();chio.disconnect()}},{threshold:.2});
 chio.observe(document.getElementById("numbers"));
 const CREW=[
