@@ -37,6 +37,7 @@
   const FRESH_MS = 5 * 60 * 1000;
   const REMEMBER = "vv_portal_signin";
   // Only ever a path on the portal itself.
+  const FIXED = "https://joshuas-macbook-pro.tail076ff4.ts.net:8443";
   const safe = (p) => (typeof p === "string" && /^\/(?!\/)/.test(p) ? p : "/");
 
   const $ = (id) => document.getElementById(id);
@@ -53,6 +54,14 @@
     $("title").textContent = "Opening your portal…";
     $("text").textContent = "One second.";
     try {
+      // The portal's fixed address (Tailscale Funnel, 12-15): it never changes, so try it first. The tunnel address
+      // below is the backup for when it doesn't answer.
+      let url = null;
+      try {
+        await fetch(FIXED + "/login", { mode: "no-cors", cache: "no-store", signal: AbortSignal.timeout(6000) });
+        url = FIXED;
+      } catch {}
+      if (!url) {
       const res = await fetch(`${SUPABASE}/rest/v1/thumb_docs?coll=eq.vv_portal&id=eq.address&select=data`, { headers: { apikey: ANON, Authorization: `Bearer ${ANON}` }, cache: "no-store" });
       const [row] = await res.json();
       const { payload, sig } = row?.data ?? {};
@@ -60,9 +69,11 @@
       const key = await crypto.subtle.importKey("jwk", PUBLIC_KEY, { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
       const ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, b64(sig), new TextEncoder().encode(payload));
       if (!ok) throw new Error("bad signature");
-      const { url, at } = JSON.parse(payload);
-      if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) throw new Error("bad address");
-      if (Date.now() - Date.parse(at) > FRESH_MS) return offline("The portal is resting", "It's offline for a few minutes. Try again shortly.");
+      const posted = JSON.parse(payload);
+      if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(posted.url)) throw new Error("bad address");
+      if (Date.now() - Date.parse(posted.at) > FRESH_MS) return offline("The portal is resting", "It's offline for a few minutes. Try again shortly.");
+      url = posted.url;
+      }
       const rest = location.pathname.replace(/^\/p(?=\/|$)/i, "") || "/";
       // Who signed in here last: the portal hands back a signed login link after sign-in (#remember=…) and asks to
       // forget it on sign-out (#forget). It lets a returning visitor straight back in after the address changes.
