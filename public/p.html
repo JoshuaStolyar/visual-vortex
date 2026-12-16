@@ -37,7 +37,7 @@
   const FRESH_MS = 5 * 60 * 1000;
   const REMEMBER = "vv_portal_signin";
   // Only ever a path on the portal itself.
-  const FIXED = "https://vv-portal.taila4ef0b.ts.net";
+  const FIXED = "https://joshuas-macbook-pro.tail076ff4.ts.net:8443";
   const safe = (p) => (typeof p === "string" && /^\/(?!\/)/.test(p) ? p : "/");
 
   const $ = (id) => document.getElementById(id);
@@ -54,7 +54,7 @@
     $("title").textContent = "Opening your portal…";
     $("text").textContent = "One second.";
     try {
-      // The portal's fixed address (cloud server via Tailscale Funnel, 12-15): it never changes, so try it first. The tunnel address
+      // The portal's fixed address (Tailscale Funnel, 12-15): it never changes, so try it first. The tunnel address
       // below is the backup for when it doesn't answer.
       let url = null;
       try {
