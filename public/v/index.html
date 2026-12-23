@@ -883,7 +883,7 @@ body.path-brand .ph-top{color:#9fd3ff}
 .flag h2{font-size:clamp(36px,4.2vw,60px)}
 .wproj.compact{grid-template-columns:1fr 1fr}
 .rb .ri{background:linear-gradient(135deg,#ff6a3d,#e0401a)}
-.bproj{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1150px}
+.bproj{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:1150px}
 .bpc{padding:28px;border-radius:22px;background:rgba(14,22,38,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(100,180,255,.25)}
 .bpt{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .bpt b{font:700 20px/1.1 "Space Grotesk"}
@@ -1186,8 +1186,8 @@ body.path-brand .stat b{color:#7cc0ff}
           </div>
           <div class="cf-tags"><span>Short-form</span><span>Daily volume</span><span>Built to their goals</span></div>
         </div>
-        <button class="cf-r" data-yt="_ZwL7EVpcRY" data-short="1" aria-label="Play a Simpletics short">
-          <img src="https://i.ytimg.com/vi/_ZwL7EVpcRY/oardefault.jpg" alt=""><span class="play"></span><small>One of the shorts · tap to play</small>
+        <button class="cf-r" data-yt="" data-src="/v/img/shorts/simpletics-glass.mp4" data-short="1" aria-label="Play a Simpletics short">
+          <img src="/v/img/shorts/simpletics-glass.jpg" alt=""><span class="play"></span><small>One of the shorts · tap to play</small>
         </button>
       </div>
     </div>
@@ -1210,7 +1210,8 @@ body.path-brand .stat b{color:#7cc0ff}
         <h2>Fast, at <span class="grad">any volume.</span></h2>
       </div></div>
       <div class="bproj">
-        <div class="bpc"><div class="bpt"><b>Eric Kavelaars</b><span class="ptag">Ad campaigns</span></div><div class="bpn">20+</div><p>Ad creatives delivered within 24 hours. Not once, many times.</p></div>
+        <div class="bpc"><div class="bpt"><b>Super Agent Lab</b><span class="ptag">Ad campaigns</span></div><div class="bpn">190+</div><p>Ad creatives and a VSL, batches delivered within 24 hours. Not once, many times.</p></div>
+        <div class="bpc"><div class="bpt"><b>App Launchpad</b><span class="ptag">VSL</span></div><div class="bpn">VSL</div><p>A full video sales letter, from raw footage to final cut.</p></div>
         <div class="bpc"><div class="bpt"><b>MaxAdmit</b><span class="ptag">Bulk order</span></div><div class="bpn">400</div><p>Videos in a single bulk order, through Limmy Talks.</p></div>
         <div class="bpc"><div class="bpt"><b>Simpletics</b><span class="ptag">Daily shorts</span></div><div class="bpn">10+/day</div><p>Shorts every day, for months.</p></div>
       </div>
@@ -1296,26 +1297,26 @@ import * as THREE from '/v/vendor/three.module.js';
 
 /* ================= content (from the live site) ================= */
 const yt = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-const creators = [["Tyler Vitelli","10.2M","yt/tyler.jpg"],["His Story","7.74M","yt/his.jpg"],["Tech Joyce","2.87M","yt/joyce.jpg"],["Isaac Explores","2.11M","yt/isaac.jpg"],["Mega Builds","1.61M","yt/megabuilds.jpg"],["Her Story","3.7M","yt/her.jpg"],["Tyler Vitelli 2","1.54M","yt/tyler2.jpg"],["Dillon Latham","1.06M","yt/dillon.jpg"],["Tomas Minc","647K","yt/tomas.jpg"],["Nicolas Berndt","563K","yt/nicolas.jpg"],["Yoeatz","450K+","yoeatz.jpg"],["Limmy Talks","350K","limmy.jpg"],["Megaproyectos","342K","yt/megaproyectos.jpg"],["Chanler Rodgers","250K+","chanlerrodgers.jpg"],["Quinn Mendenhall","250K+","quinn.webp"],["IssaMeZeny","200K+","issaamezeny.jpg"],["MerosRBX","131K","yt/meros.jpg"],["Dylan Carey","83K","dylancarey.jpg"]];
+const creators = [["Tyler Vitelli","10.2M","yt/tyler.jpg"],["His Story","7.74M","yt/his.jpg"],["Tech Joyce","2.87M","yt/joyce.jpg"],["Isaac Explores","2.11M","yt/isaac.jpg"],["Mega Builds","1.61M","yt/megabuilds.jpg"],["Her Story","3.7M","yt/her.jpg"],["Tyler Vitelli 2","1.54M","yt/tyler2.jpg"],["Dillon Latham","1.06M","yt/dillon.jpg"],["Tomas Minc","647K","yt/tomas.jpg"],["Nicolas Berndt","563K","yt/nicolas.jpg"],["Yoeatz","450K+","yoeatz.jpg"],["Limmy Talks","350K","limmy.jpg"],["Megaproyectos","342K","yt/megaproyectos.jpg"],["Chanler Rodgers","250K+","chanlerrodgers.jpg"],["Quinn Mendenhall","250K+","quinn.webp"],["IssaMeZeny","200K+","issaamezeny.jpg"],["MerosRBX","131K","yt/meros.jpg"],["Dylan Carey","83K","dylancarey.jpg"],["Dimucc","8M","yt/dimucc.jpg"]];
 const longform = [["School Rules are DUMB..","oUR7GdBTLPU","5.43M","Tyler Vitelli","Story"],["Horror Movies I Could Easily Survive","BJr2eacLSnA","3M","Tyler Vitelli","Commentary"],["Phobias We All Have","-m7igSO_hF4","4.99M","Tyler Vitelli","Relatable"],["Childhood Injuries..","ZgYzZBBEbJI","2.9M","Tyler Vitelli","Story"],["Types of People on Halloween","7KzktPHihGo","3.38M","Tyler Vitelli","Sketch"],["School Then vs Now","DYtrBDulXEg","4.72M","Tyler Vitelli","Relatable"],["Growing Up with Siblings","nB6xgNCu7cQ","2.08M","Tyler Vitelli","Story"],["Types of People After High School","SlV24Z6byDQ","1.38M","Tyler Vitelli","Sketch"]];
-const shorts = [["Ranking On Chad LeaderBoard","Simpletics","_ZwL7EVpcRY"],["Arch Burger Controversy","Dillon Latham","166u7JPkZ5s"]];
+const shorts = [["Free AI agent course VSL","Super Agent Lab","",{src:"/v/img/shorts/superagentlab-vsl.mp4",poster:"/v/img/shorts/superagentlab-vsl.jpg"}],["Review video","Dimucc","",{src:"/v/img/shorts/dimucc-review.mp4",poster:"/v/img/shorts/dimucc-review.jpg"}],["Simpletics tier list","itsdna","",{src:"/v/img/shorts/dna-simpletics.mp4",poster:"/v/img/shorts/dna-simpletics.jpg"}],["Looksmaxxing product edit","Simpletics","",{src:"/v/img/shorts/simpletics-glass.mp4",poster:"/v/img/shorts/simpletics-glass.jpg"}],["Arch Burger Controversy","Dillon Latham","166u7JPkZ5s"]];
 const thumbs = [["Dumb Things I Did During Recess","Tyler Vitelli",yt("0z0_v28p80g"),"12.5M","0z0_v28p80g"],["The Insane Engineering of the B-2 Bomber","MegaBuilds",yt("1wMM87UKr_c"),"5.77M","1wMM87UKr_c"],["Rich People Hunted Me For $1,000,000","His Story",yt("pkNemhvdTN8"),"2.92M","pkNemhvdTN8"],["I Met LouisAyy in Real Life...","Tyler Vitelli",yt("VuHngTjMG-Q"),"8.48M","VuHngTjMG-Q"],["Can I Make Team USA?","Tomas Minc",yt("Df6c0gbzjNI"),"","Df6c0gbzjNI"],["I Snuck On To EPSTEINS ISLAND...","Dylan Carey",yt("ptfnM8uQaqU"),"","ptfnM8uQaqU"]];
 const gallery = [...thumbs, ...longform.filter(l=>!thumbs.some(t=>t[4]===l[1])).map(([t,id,v,c])=>[t,c,yt(id),v,id])];
 
 const $ = s => document.querySelector(s);
-const CLINK={"Tyler Vitelli": "https://www.youtube.com/@tyler.vitelli", "Tech Joyce": "https://www.youtube.com/@techjoyce", "Isaac Explores": "https://www.youtube.com/@isaacexplores", "Mega Builds": "https://www.youtube.com/@megabuildsyt", "Tyler Vitelli 2": "https://www.youtube.com/@tyler.vitelli.2", "Dillon Latham": "https://www.youtube.com/@dillonlatham", "MerosRBX": "https://www.youtube.com/@merosrbx", "His Story": "https://www.youtube.com/@hisytstory", "Her Story": "https://www.youtube.com/@herytstory", "Tomas Minc": "https://www.youtube.com/@tomasminc", "Nicolas Berndt": "https://www.youtube.com/@nicolasberndt", "Megaproyectos": "https://www.youtube.com/@megaproyectos.", "Limmy Talks": "https://www.instagram.com/limmytalks/"};
+const CLINK={"Tyler Vitelli": "https://www.youtube.com/@tyler.vitelli", "Tech Joyce": "https://www.youtube.com/@techjoyce", "Isaac Explores": "https://www.youtube.com/@isaacexplores", "Mega Builds": "https://www.youtube.com/@megabuildsyt", "Tyler Vitelli 2": "https://www.youtube.com/@tyler.vitelli.2", "Dillon Latham": "https://www.youtube.com/@dillonlatham", "Dimucc": "https://www.youtube.com/@dimucc", "MerosRBX": "https://www.youtube.com/@merosrbx", "His Story": "https://www.youtube.com/@hisytstory", "Her Story": "https://www.youtube.com/@herytstory", "Tomas Minc": "https://www.youtube.com/@tomasminc", "Nicolas Berndt": "https://www.youtube.com/@nicolasberndt", "Megaproyectos": "https://www.youtube.com/@megaproyectos.", "Limmy Talks": "https://www.instagram.com/limmytalks/"};
 { const subsN=t=>{ const m=t.match(/([\d.]+)\s*([MK])/i); return m?parseFloat(m[1])*(m[2].toUpperCase()==='M'?1e6:1e3):0; };
   const SKIP=['Chanler Rodgers','Quinn Mendenhall','IssaMeZeny','Dillon Latham Live','NextStepNow','Tyler Vitelli Gaming'];
-  const list=creators.filter(c=>!SKIP.includes(c[0])).sort((x,y)=>subsN(y[1])-subsN(x[1])).slice(0,15), mx=Math.max(...list.map(c=>subsN(c[1])));
-  document.getElementById('creatorGrid').innerHTML = list.map(([n,sub,i],k)=>{ const r=subsN(sub)/mx, sz=Math.round(70+Math.sqrt(r)*84);
-      const L=CLINK[n], tag=L?'a':'div', at=L?` href="${L}" target="_blank" rel="noopener" title="Open ${n} on YouTube"`:''; return `<${tag} class="bub${L?' link':''}"${at} style="--s:${sz}px;--d:${(k%5)*.7}s;--y:${(k%3-1)*14}px"><img src="/v/img/${i}" alt=""><div class="bl"><b>${n}</b><span>${sub}${n==='Limmy Talks'?' on IG':''}</span></div><i class="yt"${L&&L.includes('instagram')?' style="background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)"':''}>${L&&L.includes('instagram')?'IG':'▶'}</i></${tag}>`; }).join('')
+  const szOf=c=>c[3]??subsN(c[1]); const list=creators.filter(c=>!SKIP.includes(c[0])).sort((x,y)=>szOf(y)-szOf(x)).slice(0,16), mx=Math.max(...list.map(szOf));
+  document.getElementById('creatorGrid').innerHTML = list.map(([n,sub,i],k)=>{ const r=szOf(creators.find(c=>c[0]===n))/mx, sz=Math.round(70+Math.sqrt(r)*84);
+      const L=CLINK[n], tag=L?'a':'div', at=L?` href="${L}" target="_blank" rel="noopener" title="Open ${n} on YouTube"`:''; return `<${tag} class="bub${L?' link':''}"${at} style="--s:${sz}px;--d:${(k%5)*.7}s;--y:${(k%3-1)*14}px"><img src="/v/img/${i}" alt=""><div class="bl"><b>${n}</b><span>${sub}</span></div><i class="yt"${L&&L.includes('instagram')?' style="background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)"':''}>${L&&L.includes('instagram')?'IG':'▶'}</i></${tag}>`; }).join('')
     + `<div class="bub more" style="--s:120px;--d:1.4s;--y:0px"><span class="plus">+60</span></div>`; }
 document.getElementById('faces').innerHTML = ['yt/tyler.jpg','yt/his.jpg','yt/her.jpg','yt/joyce.jpg','yt/isaac.jpg','yt/megabuilds.jpg','yt/dillon.jpg'].map(f=>`<img src="/v/img/${f}" alt="">`).join('');
 
 const chip = ([n,s,i]) => `<div class="chip"><img src="/v/img/${i}" alt=""><div><b>${n}</b><span>${s}</span></div></div>`;
 
 $('#longRail').innerHTML = longform.map(([t,id,v,c,gn]) => `<button class="vid" data-yt="${id}"><div class="im"><img src="${yt(id)}" alt="" loading="lazy"><div class="play"></div><span class="gtag">${gn}</span>${v?`<span class="views">${v}</span>`:''}</div><div class="meta"><b>${t}</b><span>${c}</span></div></button>`).join('');
-$('#shortRail').innerHTML = shorts.map(([t,c,id]) => `<button class="short" data-yt="${id}" data-short="1"><img src="https://i.ytimg.com/vi/${id}/oardefault.jpg" alt="" loading="lazy"><div class="play"></div><div class="meta"><b>${t}</b><span>${c}</span></div></button>`).join('');
+$('#shortRail').innerHTML = shorts.map(([t,c,id,f]) => `<button class="short" ${f?`data-yt="" data-src="${f.src}"`:`data-yt="${id}"`} data-short="1"><img src="${f?f.poster:`https://i.ytimg.com/vi/${id}/oardefault.jpg`}" alt="" loading="lazy"><div class="play"></div><div class="meta"><b>${t}</b><span>${c}</span></div></button>`).join('');
 $('#thumbRail').innerHTML = thumbs.map(([t,c,src,v],i) => `<div class="thumb" data-g="${i}" title="${t} · ${c}"><img src="${src}" alt="${t}" loading="lazy">${v?`<span class="views">${v} views</span>`:''}</div>`).join('');
 
 /* rails: arrows, mouse drag, pager */
@@ -1341,7 +1342,7 @@ tr.addEventListener('scroll',setPager,{passive:true}); setPager();
 const modal=$('#modal'), box=$('#modalBox');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-yt]'); if(!b)return;
   modal.classList.toggle('vert',!!b.dataset.short);
-  box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+  box.innerHTML=b.dataset.src?`<video src="${b.dataset.src}" autoplay controls playsinline style="width:100%;height:100%;object-fit:contain;background:#000"></video>`:`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
   modal.classList.add('on');});
 const closeModal=()=>{ modal.classList.remove('on'); box.innerHTML=''; };
 modal.onclick=e=>{ if(e.target===modal||e.target.closest('#modalX')) closeModal(); };
@@ -1507,7 +1508,7 @@ const circTex=src=>{ const c=document.createElement('canvas'); c.width=c.height=
     const sc=Math.max(236/im.width,236/im.height); x.drawImage(im,128-im.width*sc/2,128-im.height*sc/2,im.width*sc,im.height*sc); x.restore();
     x.lineWidth=10; x.strokeStyle=document.body.classList.contains('path-brand')?'#7cc0ff':'#ffb46b'; x.beginPath(); x.arc(128,128,118,0,Math.PI*2); x.stroke(); t.needsUpdate=true; }; im.src=src; return t; };
 const ORB={ creator:['yt/tyler.jpg','yt/his.jpg','yt/her.jpg','yt/joyce.jpg','yt/isaac.jpg','yt/megabuilds.jpg','yt/dillon.jpg','yt/tomas.jpg','yoeatz.jpg','dylancarey.jpg'],
-            brand:[['whop.jpg','Whop'],['simpletics.jpg','Simpletics'],['apeai.jpg','Ape AI'],['brand4.jpg','']] };
+            brand:[['whop.jpg','Whop'],['simpletics.jpg','Simpletics'],['apeai.jpg','Ape AI'],['superagentlab.jpg','Super Agent Lab'],['applaunchpad.jpg','App Launchpad']] };
 function setOrbit(path){ orbit0.clear(); const brand=path==='brand', list=ORB[path]||ORB.creator, n=list.length, R=planets[0].cfg.r*(brand?1.3:1.4), size=brand?2.4:1.55;
   list.forEach((f,i)=>{ const map=brand?logoTex('/v/img/'+f[0],f[1]):circTex('/v/img/'+f); const sp=new THREE.Sprite(new THREE.SpriteMaterial({map,transparent:true,depthWrite:false}));
     if(brand) sp.scale.set(size,size*330/256,1); else sp.scale.setScalar(size);
