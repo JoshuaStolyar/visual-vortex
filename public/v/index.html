@@ -918,7 +918,7 @@ body.path-brand .ph-top{color:#9fd3ff}
 .pgrid.three .proj p{font-size:15px}
 @media (max-width:1000px){.pgrid.three{grid-template-columns:1fr!important}}
 .draft,#rec,.vpick{display:none!important}
-@media (min-width:1000px){#shortRail{grid-template-columns:repeat(auto-fill,minmax(230px,260px))!important}}
+@media (min-width:1000px){#shortRail{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
 /* path variants */
 body.path-brand .c-only{display:none} body:not(.path-brand) .b-only{display:none}
 
