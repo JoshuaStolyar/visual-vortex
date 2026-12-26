@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
         { source: '/', destination: '/v/index.html' },
         // Private pitch pages: /potential/<client> (static HTML in public/potential/<client>/).
         { source: '/potential/:slug', destination: '/potential/:slug/index.html' },
+        // Sub-pages: /potential/<client>/<page> (no dot, so files like actors.json still load).
+        { source: '/potential/:slug/:page([a-z0-9-]+)', destination: '/potential/:slug/:page/index.html' },
       ],
       afterFiles: [
         { source: '/p', destination: '/p.html' },

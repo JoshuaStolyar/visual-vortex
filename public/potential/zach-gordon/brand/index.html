@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Zach Gordon × Visual Vortex · The Brand</title>
+<link rel="icon" href="/v/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080a;--ink:#f5f3f1;--mute:#a9a5a2;--dim:#6f6c6a;--accent:#ff7a1a;--accent2:#ffb37a;
+  --glass:rgba(22,21,24,.6);--edge:rgba(255,255,255,.08);--edge2:rgba(255,255,255,.16);
+  --main:#d28e05;--react:#338ced;--r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+section{position:relative;padding:110px 0}
+.kicker{font:600 12px/1 "Space Grotesk";letter-spacing:.22em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:10px}
+.kicker i{width:28px;height:1px;background:var(--edge2)}
+h2{font-size:clamp(34px,5vw,60px);margin:18px 0 18px;font-weight:700}
+.lede{color:var(--mute);font-size:18px;max-width:680px}
+.grad{background:linear-gradient(100deg,#fff 0%,#fff 40%,#ffd0ad 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.or{color:var(--accent)}
+.card{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.private{position:fixed;right:20px;top:22px;z-index:51;font:600 11px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding:8px 12px;border-radius:999px;border:1px solid var(--edge);background:rgba(14,13,16,.7)}
+nav.top{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(14,13,16,.7);border:1px solid var(--edge);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .4s}
+nav.top.on{opacity:1;pointer-events:auto}
+nav.top a{padding:8px 14px;border-radius:999px;font:500 13px "Space Grotesk";color:var(--mute);text-decoration:none;white-space:nowrap}
+nav.top a.act,nav.top a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+@media(max-width:900px){nav.top{display:none}}
+
+/* hero */
+#hero{min-height:100vh;display:grid;place-items:center;padding:0;overflow:hidden}
+#hero:before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 35% at 50% 45%,rgba(255,122,26,.22),transparent 70%),radial-gradient(30% 30% at 30% 70%,rgba(51,140,237,.12),transparent 70%);filter:blur(10px);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(3%,-3%) scale(1.05)}}
+.hero-in{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;padding:90px 0 60px}
+.duo{display:flex;align-items:center;gap:18px}
+.duo .av{width:92px;height:92px;border-radius:50%;border:2px solid rgba(255,255,255,.2);object-fit:cover;box-shadow:0 0 60px rgba(255,122,26,.25)}
+.duo .x{font:600 22px "Space Grotesk";color:var(--dim)}
+.duo .vv{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2a2230,#0c0b10);border:2px solid rgba(255,255,255,.2)}
+.duo .vv img{width:56px}
+h1{font-size:clamp(56px,10vw,140px);font-weight:700}
+h1 .t2{display:block;font-size:clamp(20px,2.6vw,32px);font-weight:500;color:var(--mute);margin-top:18px;letter-spacing:-.01em}
+.oneline{max-width:760px;font:500 clamp(18px,2vw,22px)/1.45 "Space Grotesk";color:var(--ink);opacity:.9}
+.scrollcue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font:600 11px "Space Grotesk";letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+
+/* grids */
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+@media(max-width:900px){.g3,.g2,.g4{grid-template-columns:1fr}}
+.pad{padding:28px}
+.n{font:700 13px "Space Grotesk";color:var(--accent);letter-spacing:.12em}
+.q{font:600 22px/1.25 "Space Grotesk";margin:14px 0 10px}
+.card p{color:var(--mute);font-size:15px}
+.big{grid-column:1/-1}
+
+/* who */
+.who{display:grid;grid-template-columns:320px 1fr;gap:40px;align-items:center;margin-top:40px}
+.who img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:var(--r);border:1px solid var(--edge2)}
+.facts{display:grid;gap:12px}
+.fact{display:flex;gap:16px;align-items:baseline;padding:18px 22px}
+.fact b{font:700 13px "Space Grotesk";letter-spacing:.14em;text-transform:uppercase;color:var(--accent);min-width:110px}
+@media(max-width:900px){.who{grid-template-columns:1fr}}
+
+/* pillars */
+.pillar{padding:30px;position:relative;overflow:hidden}
+.pillar .ic{font-size:30px}
+.pillar h3{font-size:26px;margin:16px 0 8px}
+.pillar .looks{margin-top:16px;padding-top:14px;border-top:1px solid var(--edge);font-size:14px;color:var(--ink);opacity:.85}
+.pillar .looks span{display:block;font:600 11px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+
+/* audience */
+.ages{margin-top:40px;padding:34px}
+.bar{position:relative;height:64px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--edge);overflow:hidden}
+.bar .seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:600 14px "Space Grotesk";text-align:center;padding:0 8px}
+.ticks{display:flex;justify-content:space-between;margin-top:10px;font:500 12px "Space Grotesk";color:var(--dim)}
+.leg{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;color:var(--mute);font-size:14px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+
+/* channels */
+.ch{padding:34px;border-top:3px solid var(--c)}
+.ch .tag{font:600 11px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.ch h3{font-size:32px;margin:10px 0 6px}
+.ch .job{font:500 18px "Space Grotesk";color:var(--ink);opacity:.9;margin-bottom:18px}
+.ch ul{list-style:none;display:grid;gap:10px}
+.ch li{padding-left:22px;position:relative;color:var(--mute);font-size:15px}
+.ch li:before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.ch .ex{margin-top:20px;padding-top:16px;border-top:1px solid var(--edge)}
+.ch .ex span{display:block;font:600 11px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--edge2);font-size:13px;color:var(--ink)}
+
+/* do / dont */
+.dd{padding:30px}
+.dd h3{font-size:22px;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.dd ul{list-style:none;display:grid;gap:12px}
+.dd li{color:var(--mute);font-size:15px;padding-left:26px;position:relative}
+.dd.yes li:before{content:"✓";position:absolute;left:0;color:#3ecf8e;font-weight:700}
+.dd.no li:before{content:"✕";position:absolute;left:0;color:#ff5c5c;font-weight:700}
+
+/* suggestions */
+.sug{counter-reset:s;display:grid;gap:14px;margin-top:40px}
+.sug .card{padding:24px 28px 24px 84px;position:relative}
+.sug .card:before{counter-increment:s;content:counter(s,decimal-leading-zero);position:absolute;left:28px;top:24px;font:700 22px "Space Grotesk";color:var(--accent)}
+.sug h3{font-size:20px;margin-bottom:6px}
+
+/* scroll line (our take) */
+.tl{position:relative;margin-top:56px}
+.tl:before{content:"";position:absolute;left:23px;top:0;bottom:0;width:2px;background:var(--edge)}
+.tl .fill{position:absolute;left:23px;top:0;width:2px;height:0;background:linear-gradient(var(--accent),#ffcf9e);box-shadow:0 0 20px var(--accent)}
+.step{position:relative;padding:0 0 48px 76px}
+.step:last-child{padding-bottom:0}
+.step .dot{position:absolute;left:12px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--edge2);transition:all .4s}
+.step.lit .dot{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 6px rgba(255,122,26,.15),0 0 24px var(--accent)}
+.step .when{font:600 12px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.step h3{font-size:26px;margin:6px 0 8px}
+.step p{color:var(--mute);max-width:680px}
+
+/* why now */
+.qtrs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+@media(max-width:900px){.qtrs{grid-template-columns:1fr 1fr}}
+.qtr{padding:24px;display:flex;flex-direction:column}
+.qtr .rpm{height:120px;display:flex;align-items:flex-end;margin-bottom:18px;border-bottom:1px solid var(--edge)}
+.qtr .rpm i{display:block;width:100%;border-radius:10px 10px 0 0;background:linear-gradient(rgba(255,122,26,.55),rgba(255,122,26,.12));transform-origin:bottom;transform:scaleY(0);transition:transform 1.1s cubic-bezier(.2,.7,.2,1) .2s}
+.qtr.in .rpm i{transform:scaleY(1)}
+.qtr.hot .rpm i{background:linear-gradient(#ff7a1a,rgba(255,122,26,.3));box-shadow:0 0 30px rgba(255,122,26,.35)}
+.qtr b{font:600 12px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.qtr h3{font-size:24px;margin:8px 0 8px}
+.chartcard{margin-top:40px;padding:26px 26px 14px}
+.chead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.chead b{font:600 16px "Space Grotesk"}.chead span{font-size:13px;color:var(--dim)}
+.rpmchart{width:100%;height:280px;overflow:visible}
+.rpmchart .bl{font:600 12px "Space Grotesk";fill:var(--mute);letter-spacing:.04em}
+.rpmchart .mt{font:500 12px "Space Grotesk";fill:var(--dim)}
+.rpmchart .ml{font:700 15px "Space Grotesk";fill:#ffb37a}
+.rpmchart .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.4,.1,.2,1) .3s}
+.rpmchart .area{opacity:0;transition:opacity 1.2s ease 1.4s}
+.rpmchart .coin{opacity:0;transition:opacity .5s}
+.chartcard.in .ln{stroke-dashoffset:0}.chartcard.in .area{opacity:1}.chartcard.in .coin{opacity:1}
+.lvl{display:flex;align-items:center;gap:5px;margin-top:auto;padding-top:16px}
+.lvl i{width:22px;height:6px;border-radius:3px;background:var(--edge2)}
+.lvl i.on{background:var(--accent)}
+.lvl span{margin-left:8px;font:600 11px "Space Grotesk";letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.build{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:70px}
+@media(max-width:900px){.build{grid-template-columns:1fr}}
+.bcard{padding:20px}
+.fw{width:100%;height:auto;display:block}
+.fw .spin{transform-origin:260px 260px;animation:fwspin 30s linear infinite}
+@keyframes fwspin{to{transform:rotate(360deg)}}
+.fw text{font:600 15px "Space Grotesk";fill:var(--ink)}
+.fw .c1{font:700 40px "Space Grotesk";fill:#ff9a4d}.fw .c2{font:500 14px "Space Grotesk";fill:var(--mute)}
+.fw .fwn{opacity:0;transition:opacity .6s}.bcard.in .fwn{opacity:1}
+.btxt h3{font-size:clamp(28px,3.4vw,42px);margin:16px 0 14px}
+.btxt p{color:var(--mute);font-size:17px}
+.btxt ul{list-style:none;display:grid;gap:12px;margin-top:22px}
+.btxt li{color:var(--mute);padding-left:22px;position:relative}
+.btxt li:before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.btxt li b{color:var(--ink)}
+.plan{counter-reset:pl}.plan li{padding-left:40px!important}.plan li:before{counter-increment:pl;content:counter(pl,decimal-leading-zero)!important;width:auto!important;height:auto!important;background:none!important;top:0!important;font:700 14px "Space Grotesk";color:var(--accent)}
+.rpmcap{margin-top:14px;font-size:13px;color:var(--dim)}
+
+/* questions */
+.qs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px}
+@media(max-width:900px){.qs{grid-template-columns:1fr}}
+.qq{padding:22px 24px;display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:border-color .2s}
+.qq input{appearance:none;flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--edge2);margin-top:2px;cursor:pointer;display:grid;place-items:center}
+.qq input:checked{background:var(--accent);border-color:var(--accent)}
+.qq input:checked:after{content:"✓";color:#120800;font-weight:800;font-size:13px}
+.qq.done{border-color:rgba(255,122,26,.35)}
+.qq b{display:block;font:600 17px/1.3 "Space Grotesk";margin-bottom:4px}
+.qq span{color:var(--mute);font-size:14px}
+.qhead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.qcount{font:600 14px "Space Grotesk";color:var(--mute)}
+.qgroup{font:600 12px "Space Grotesk";letter-spacing:.2em;text-transform:uppercase;color:var(--dim);grid-column:1/-1;margin-top:18px}
+
+/* line */
+.line{margin-top:40px;padding:48px;text-align:center}
+.line .l{font:700 clamp(26px,3.6vw,44px)/1.15 "Space Grotesk"}
+.line p{margin-top:16px;font-size:16px}
+
+#next{text-align:center;padding:150px 0 130px}
+#next h2{font-size:clamp(44px,7vw,92px)}
+footer{padding:30px 0 50px;text-align:center;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<div class="private">Private · for Zach</div>
+<nav class="top" id="nav">
+  <a href="#heard">You said</a><a href="#who">Who you are</a><a href="#brand">The brand</a><a href="#audience">Audience</a><a href="#channels">Channels</a><a href="#rules">The rules</a><a href="#now">The year</a><a href="#ideas">Strategy</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-in wrap">
+    <div class="duo reveal"><img class="av" src="/potential/zach-gordon/img/zach.jpg" alt="Zach Gordon"><span class="x">×</span><div class="vv"><img src="/v/img/icon.png" alt="Visual Vortex"></div></div>
+    <div class="kicker reveal"><i></i>Prepared for Zach Gordon<i></i></div>
+    <h1 class="reveal"><span class="grad">The Brand</span><span class="t2">Who you are on YouTube, and why people stay.</span></h1>
+    <p class="oneline reveal">You were part of a whole generation's childhood. Now they get to meet the real you: funny, kind, and a great storyteller.</p>
+  </div>
+  <div class="scrollcue">Scroll</div>
+</section>
+
+<!-- HEARD -->
+<section id="heard"><div class="wrap">
+  <div class="kicker reveal"><i></i>01 · What you told us</div>
+  <h2 class="reveal">We heard you.</h2>
+  <p class="lede reveal">This is what you've told us so far. Everything else on this page is built around it.</p>
+  <div class="g3">
+    <div class="card pad reveal"><span class="n">01</span><div class="q">Make a positive impact.</div><p>Anyone who lands on your page should leave with something good.</p></div>
+    <div class="card pad reveal"><span class="n">02</span><div class="q">Talk about your world.</div><p>Acting, music and growing up on set. You're one of the few people who can tell those stories firsthand.</p></div>
+    <div class="card pad reveal"><span class="n">03</span><div class="q">Grow your reach.</div><p>A bigger audience helps you land singing gigs, acting roles and the right sponsors.</p></div>
+    <div class="card pad reveal"><span class="n">04</span><div class="q">No hate. Ever.</div><p>No dunking on people, no negativity for views. That's the line.</p></div>
+    <div class="card pad reveal"><span class="n">05</span><div class="q">Good storytelling.</div><p>Real stories told well, not filler.</p></div>
+    <div class="card pad reveal"><span class="n">06</span><div class="q">Tyler-level editing.</div><p>The same editing quality and visual style as Tyler Vitelli, who introduced us.</p></div>
+  </div>
+</div></section>
+
+<!-- WHO -->
+<section id="who"><div class="wrap">
+  <div class="kicker reveal"><i></i>02 · Who you are</div>
+  <h2 class="reveal">Way more than <span class="or">one role.</span></h2>
+  <div class="who">
+    <img class="reveal" src="/potential/zach-gordon/img/zach.jpg" alt="Zach Gordon">
+    <div class="facts">
+      <div class="card fact reveal"><b>Actor</b><p>Best known as Greg Heffley in <i>Diary of a Wimpy Kid</i>, plus many more film, TV and voice roles. Millions of kids grew up with your work.</p></div>
+      <div class="card fact reveal"><b>Singer</b><p>An up-and-coming artist with a growing audience. The channel should help grow it.</p></div>
+      <div class="card fact reveal"><b>Person</b><p>Funny, easy to like, cares about the world, and knows a lot of interesting people.</p></div>
+      <div class="card fact reveal"><b>The edge</b><p>Almost nobody else on YouTube can say "I was there" about a childhood favorite. You can.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- BRAND -->
+<section id="brand"><div class="wrap">
+  <div class="kicker reveal"><i></i>03 · The brand</div>
+  <h2 class="reveal">Four things people should feel.</h2>
+  <p class="lede reveal">Every video should hit at least two of these. The best ones hit all four.</p>
+  <div class="g4">
+    <div class="card pillar reveal"><div class="ic">📼</div><h3>Nostalgic</h3><p>You're part of their childhood. That gets the click.</p><div class="looks"><span>Looks like</span>Behind-the-scenes stories, reacting to your old scenes, "things we all did as kids".</div></div>
+    <div class="card pillar reveal"><div class="ic">😂</div><h3>Funny</h3><p>Your personality is the reason people stay.</p><div class="looks"><span>Looks like</span>Quick jokes, self-roasts, letting moments play out instead of cutting them.</div></div>
+    <div class="card pillar reveal"><div class="ic">🤝</div><h3>Kind</h3><p>A positive channel in a feed full of negativity.</p><div class="looks"><span>Looks like</span>Curious instead of mean, laughing with people, never at them.</div></div>
+    <div class="card pillar reveal"><div class="ic">🎬</div><h3>Real</h3><p>Honest, firsthand stories nobody else can tell.</p><div class="looks"><span>Looks like</span>How you got the role, what set was really like, what you learned.</div></div>
+  </div>
+  <div class="card line reveal">
+    <div class="l">"The kid from your childhood <span class="or">grew up</span>, and he's someone you'd actually want to hang out with."</div>
+    <p>Our draft one-liner for the brand. We'd love your take.</p>
+  </div>
+</div></section>
+
+<!-- AUDIENCE -->
+<section id="audience"><div class="wrap">
+  <div class="kicker reveal"><i></i>04 · Who it's for</div>
+  <h2 class="reveal">The kids who grew up with you.</h2>
+  <p class="lede reveal">Your core audience is roughly 12–22: the people who grew up with your movies and shows, and the ones who'll actually watch your videos. That's a younger and bigger audience than most creators your age get.</p>
+  <div class="card ages reveal">
+    <div class="bar">
+      <div class="seg" style="left:0%;width:10%;background:rgba(255,255,255,.04);color:var(--dim)">&lt;12</div>
+      <div class="seg" style="left:10%;width:50%;background:rgba(255,122,26,.3)">Core · 12–22<br><small style="font-weight:500;opacity:.8">Grew up with you, and watches your content</small></div>
+      <div class="seg" style="left:60%;width:40%;background:rgba(255,255,255,.04);color:var(--dim)">23+ · bonus reach</div>
+    </div>
+    <div class="ticks"><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span></div>
+    <div class="leg"><span><i style="background:rgba(255,122,26,.7)"></i>Core: every joke, reference and topic is aimed here</span></div>
+  </div>
+  <div class="g3">
+    <div class="card pad reveal"><span class="n">HUMOR</span><div class="q">Keep it young.</div><p>Aim for the references a 15-year-old gets. If the joke needs explaining, cut it.</p></div>
+    <div class="card pad reveal"><span class="n">TOPICS</span><div class="q">Shared childhood.</div><p>Wimpy Kid, school, old games, old trends. Things this age group lived through.</p></div>
+    <div class="card pad reveal"><span class="n">TONE</span><div class="q">Older-brother energy.</div><p>Funny and honest, never preachy. The impact comes from how you act, not from lecturing.</p></div>
+  </div>
+</div></section>
+
+<!-- CHANNELS -->
+<section id="channels"><div class="wrap">
+  <div class="kicker reveal"><i></i>05 · Two channels, two jobs</div>
+  <h2 class="reveal">The full you on one. Your personality on the other.</h2>
+  <div class="g2">
+    <div class="card ch reveal" style="--c:var(--main)">
+      <div class="tag">Main channel</div><h3>Storytelling</h3>
+      <div class="job">The full, authentic you, told through a story.</div>
+      <ul>
+        <li>Every video is built around one real story: growing up on set, the roles, the music, your life.</li>
+        <li>Still funny. The humor serves the story instead of replacing it.</li>
+        <li>Your honest take on your old movies and what happened behind the scenes.</li>
+        <li>Tyler-level editing and visuals. Fewer videos, each one a banger.</li>
+        <li>This is where the brand is built, and what casting directors and sponsors will see.</li>
+      </ul>
+      <div class="ex"><span>Already in motion</span><div class="chips"><span class="chip">I Was a Wimpy Kid</span><span class="chip">Whole-cast behind the scenes</span><span class="chip">What child actors get paid</span><span class="chip">Rating every role I've played</span></div></div>
+    </div>
+    <div class="card ch reveal" style="--c:var(--react)">
+      <div class="tag">Reaction channel</div><h3>Personality</h3>
+      <div class="job">Your personality, adding to whatever you're watching.</div>
+      <ul>
+        <li>The video is the base, and you make it better: jokes, takes and stories it reminds you of.</li>
+        <li>Some videos will hit because of who you are: Wimpy Kid edits, fan theories, your old scenes.</li>
+        <li>Mostly broad, viral, very reactable videos, so you reach people who don't know you yet.</li>
+        <li>Volume and consistency matter here. This channel grows your reach.</li>
+      </ul>
+      <div class="ex"><span>Already in motion</span><div class="chips"><span class="chip">Not My Rodrick</span><span class="chip">Wimpy Kid: The Getaway</span><span class="chip">Facebook Mom's Favorite Artist</span><span class="chip">Living in a Simulation</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- RULES -->
+<section id="rules"><div class="wrap">
+  <div class="kicker reveal"><i></i>06 · The rules</div>
+  <h2 class="reveal">Positive by default.</h2>
+  <p class="lede reveal">"No hate" doesn't mean boring. It means the jokes punch at ideas and at yourself, never at people.</p>
+  <div class="g2">
+    <div class="card dd yes reveal"><h3>We do</h3><ul>
+      <li>Roast situations, trends and yourself.</li>
+      <li>React with curiosity: "wait, how does this work?"</li>
+      <li>Hype up creators and fans you react to.</li>
+      <li>Give an honest opinion, kindly.</li>
+      <li>End videos on something good.</li>
+    </ul></div>
+    <div class="card dd no reveal"><h3>We don't</h3><ul>
+      <li>Dunk on a creator, a fan, or anyone in the video.</li>
+      <li>Use drama or beef for views.</li>
+      <li>Use rage-bait titles or thumbnails.</li>
+      <li>Trash other actors or the recast.</li>
+      <li>Do anything you wouldn't want a 12-year-old fan to copy.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<!-- WHY NOW -->
+<section id="now"><div class="wrap">
+  <div class="kicker reveal"><i></i>07 · The year</div>
+  <h2 class="reveal">January is for <span class="or">experimenting.</span></h2>
+  <p class="lede reveal">Right after December 25, RPMs drop by about 50%, and by January a view can be worth up to 3x less than at the peak. That makes Q1 the cheapest time to try a lot and find what pops. Q1 and Q2 are about experimenting and locking in the brand. Nothing too crazy until later in the year, when every view is worth the most and we're aiming for way bigger numbers.</p>
+  <div class="card chartcard reveal">
+    <div class="chead"><b>What a view is worth</b><span>RPM through 2027 · January ≈ up to 3x lower than December</span></div>
+    <svg class="rpmchart" viewBox="0 0 1000 280" preserveAspectRatio="none">
+<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></linearGradient></defs>
+<rect x="20.0" y="30" width="240.0" height="210" fill="#ffffff0a"/><text x="140.0" y="20" text-anchor="middle" class="bl">Q1 · Experiment</text><rect x="260.0" y="30" width="240.0" height="210" fill="#ffffff05"/><text x="380.0" y="20" text-anchor="middle" class="bl">Q2 · Lock the brand</text><line x1="260.0" x2="260.0" y1="30" y2="240" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 4"/><rect x="500.0" y="30" width="240.0" height="210" fill="#ff7a1a0c"/><text x="620.0" y="20" text-anchor="middle" class="bl">Q3 · Go bigger</text><line x1="500.0" x2="500.0" y1="30" y2="240" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 4"/><rect x="740.0" y="30" width="240.0" height="210" fill="#ff7a1a1c"/><text x="860.0" y="20" text-anchor="middle" class="bl">Q4 · Go all out</text><line x1="740.0" x2="740.0" y1="30" y2="240" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 4"/><path class="area" d="M20.0,156.0 L107.3,147.6 L194.5,135.8 L281.8,125.8 L369.1,122.4 L456.4,119.0 L543.6,122.4 L630.9,115.7 L718.2,105.6 L805.5,88.8 L892.7,72.0 L980.0,41.8 L980.0,240 L20,240 Z" fill="url(#ag)"/><path class="ln" d="M20.0,156.0 L107.3,147.6 L194.5,135.8 L281.8,125.8 L369.1,122.4 L456.4,119.0 L543.6,122.4 L630.9,115.7 L718.2,105.6 L805.5,88.8 L892.7,72.0 L980.0,41.8" fill="none" stroke="#ff9a4d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/><g class="coin" style="transition-delay:0.40s"><circle cx="20.0" cy="156.0" r="7" fill="#ff7a1a"/><text x="20.0" y="140.0" text-anchor="middle" class="ml">$</text></g><g class="coin" style="transition-delay:1.00s"><circle cx="456.4" cy="119.0" r="7" fill="#ff7a1a"/><text x="456.4" y="103.0" text-anchor="middle" class="ml">$$</text></g><g class="coin" style="transition-delay:1.48s"><circle cx="805.5" cy="88.8" r="7" fill="#ff7a1a"/><text x="805.5" y="72.8" text-anchor="middle" class="ml">$$$</text></g><g class="coin" style="transition-delay:1.72s"><circle cx="980.0" cy="41.8" r="7" fill="#ff7a1a"/><text x="980.0" y="25.8" text-anchor="middle" class="ml">$$$$</text></g><text x="20.0" y="262" text-anchor="middle" class="mt">J</text><text x="107.3" y="262" text-anchor="middle" class="mt">F</text><text x="194.5" y="262" text-anchor="middle" class="mt">M</text><text x="281.8" y="262" text-anchor="middle" class="mt">A</text><text x="369.1" y="262" text-anchor="middle" class="mt">M</text><text x="456.4" y="262" text-anchor="middle" class="mt">J</text><text x="543.6" y="262" text-anchor="middle" class="mt">J</text><text x="630.9" y="262" text-anchor="middle" class="mt">A</text><text x="718.2" y="262" text-anchor="middle" class="mt">S</text><text x="805.5" y="262" text-anchor="middle" class="mt">O</text><text x="892.7" y="262" text-anchor="middle" class="mt">N</text><text x="980.0" y="262" text-anchor="middle" class="mt">D</text></svg>
+  </div>
+  <div class="qtrs">
+    <div class="card qtr reveal"><b>Q1 · Jan–Mar</b><h3>Experiment</h3><p>Low RPMs, low risk. Test lots of formats and topics, find what pops, and learn what people love about you.</p><div class="lvl"><i class="on"></i><i></i><i></i><i></i><span>Go big</span></div></div>
+    <div class="card qtr reveal"><b>Q2 · Apr–Jun</b><h3>Lock the brand</h3><p>Keep what worked, lock in the brand, start scaling it, and push into bigger ideas and topics.</p><div class="lvl"><i class="on"></i><i class="on"></i><i></i><i></i><span>Go big</span></div></div>
+    <div class="card qtr reveal"><b>Q3 · Jul–Sep</b><h3>Go bigger</h3><p>The brand is set. Start rolling out some of the bigger videos.</p><div class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><span>Go big</span></div></div>
+    <div class="card qtr reveal hot"><b>Q4 · Oct–Dec</b><h3>Go all out</h3><p>RPMs peak. The biggest stories, behind-the-scenes and best videos go out here.</p><div class="lvl"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><span>Go big</span></div></div>
+  </div>
+  <div class="build">
+    <div class="card bcard reveal"><svg class="fw" viewBox="0 0 520 520">
+<circle cx="260" cy="260" r="185" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
+<circle class="spin" cx="260" cy="260" r="185" fill="none" stroke="#ff7a1a" stroke-width="2" stroke-dasharray="6 14" opacity=".6"/>
+<circle r="7" fill="#ffb37a"><animateMotion dur="6s" repeatCount="indefinite" path="M260,75 a185,185 0 1,1 -0.1,0"/></circle>
+<circle cx="260" cy="260" r="92" fill="rgba(255,122,26,.08)" stroke="rgba(255,122,26,.3)"/>
+<text x="260" y="254" text-anchor="middle" class="c1">Q1</text><text x="260" y="282" text-anchor="middle" class="c2">get everything ready</text>
+<g class="fwn" style="transition-delay:0.20s"><rect x="185" y="51" width="150" height="48" rx="24" fill="#16151a" stroke="rgba(255,122,26,.55)"/><text x="260" y="80" text-anchor="middle">Amazing talent</text></g><g class="fwn" style="transition-delay:0.35s"><rect x="361" y="179" width="150" height="48" rx="24" fill="#16151a" stroke="rgba(255,122,26,.55)"/><text x="436" y="208" text-anchor="middle">Better videos</text></g><g class="fwn" style="transition-delay:0.50s"><rect x="294" y="386" width="150" height="48" rx="24" fill="#16151a" stroke="rgba(255,122,26,.55)"/><text x="369" y="415" text-anchor="middle">More views</text></g><g class="fwn" style="transition-delay:0.65s"><rect x="76" y="386" width="150" height="48" rx="24" fill="#16151a" stroke="rgba(255,122,26,.55)"/><text x="151" y="415" text-anchor="middle">Money in</text></g><g class="fwn" style="transition-delay:0.80s"><rect x="9" y="179" width="150" height="48" rx="24" fill="#16151a" stroke="rgba(255,122,26,.55)"/><text x="84" y="208" text-anchor="middle">Reinvest everything</text></g></svg></div>
+    <div class="btxt">
+      <div class="kicker reveal"><i></i>Next 3 months</div>
+      <h3 class="reveal">Q1 is <span class="or">the build.</span></h3>
+      <p class="reveal">Every quarter we'll share a new 3-month plan. This one:</p>
+      <ul class="reveal plan">
+        <li><b>Get amazing talent</b> on your team.</li>
+        <li><b>Create better videos</b>, one after another.</li>
+        <li><b>Experiment</b> with lots of formats and topics.</li>
+        <li><b>Improve</b> from every upload.</li>
+        <li><b>Lock in everything</b>: the brand, the formats, the team.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- IDEAS -->
+<section id="ideas"><div class="wrap">
+  <div class="kicker reveal"><i></i>08 · Our strategy</div>
+  <h2 class="reveal">Lead with your past.<br><span class="or">Keep them with your personality.</span></h2>
+  <div class="tl" id="tl"><div class="fill"></div>
+    <div class="step"><span class="dot"></span><div class="when">01</div><h3>Your past is the funnel.</h3><p>Most creators use Shorts to get discovered, then funnel people to their long-form. You don't need that. Your movies, your roles and a face everyone recognizes already do that job, so we skip the funnel and go straight to long-form. Shorts can come later.</p></div>
+    <div class="step"><span class="dot"></span><div class="when">02</div><h3>Leverage what you've already built.</h3><p>We lead with what people know you for to build the first audience, without spamming it. The goal isn't “bro, stop dragging the Wimpy Kid stuff.” It's “he started as Greg Heffley, but he's the GOAT.”</p></div>
+    <div class="step"><span class="dot"></span><div class="when">03</div><h3>Keep them with personality.</h3><p>People watch who they like. Ten creators can react to the same video, and people pick the one whose reactions they love. It works the same way for Tyler. Your personality is the reason people come back.</p></div>
+    <div class="step"><span class="dot"></span><div class="when">04</div><h3>Turn viewers into real fans.</h3><p>Long-term viewers are more dedicated. We build fans around you, not just the role: people who say “I'm a fan because he was part of my childhood” and stay for who you are now.</p></div>
+    <div class="step"><span class="dot"></span><div class="when">05</div><h3>Grow the music naturally.</h3><p>Reactions around music, like the AI singer on Facebook taking over, or AI artists and actors taking jobs. Your songs as soundtrack audio in the videos. Never like an ad, just there for fans to find.</p></div>
+    <div class="step"><span class="dot"></span><div class="when">06</div><h3>Then it compounds.</h3><p>Once people care about you, every video feeds the next, views compound, and the page stops being a channel and becomes a brand.</p></div>
+  </div>
+</div></section>
+
+
+<!-- NEXT -->
+<section id="next"><div class="wrap">
+  <div class="kicker reveal" style="justify-content:center"><i></i>After the call<i></i></div>
+  <h2 class="reveal">2027 is <span class="grad">ours for the taking.</span></h2>
+  <p class="lede reveal" style="margin:18px auto 0">We'll turn your answers into a one-page brand guide for every editor, writer and designer on your team, so each video looks and feels like you.</p>
+</div></section>
+
+<footer>Zach Gordon × Visual Vortex · Private · Prepared December 2026</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+const nav=document.getElementById("nav"),links=[...nav.querySelectorAll("a")];
+addEventListener("scroll",()=>{nav.classList.toggle("on",scrollY>innerHeight*.6);
+  let cur="";document.querySelectorAll("section[id]").forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
+  links.forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+cur))},{passive:true});
+// scroll line
+function tlFill(){const tl=document.getElementById("tl");if(!tl)return;const r=tl.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height));
+  tl.querySelector(".fill").style.height=(p*100)+"%";tl.querySelectorAll(".step").forEach(st=>st.classList.toggle("lit",st.getBoundingClientRect().top<innerHeight*.6))}
+addEventListener("scroll",tlFill,{passive:true});tlFill();
+</script>
+</body>
+</html>
