@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Tyler × Visual Vortex · 2027 Run</title>
+<link rel="icon" href="/v/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080a;--ink:#f5f3f1;--mute:#a9a5a2;--dim:#6f6c6a;--accent:#ff7a1a;--glass:rgba(22,21,24,.72);--edge:rgba(255,255,255,.08);--edge2:rgba(255,255,255,.16);--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font:400 18px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05}
+#vp{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative;width:1600px;height:900px;transform-origin:center}
+.slide{position:absolute;inset:0;padding:90px 110px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateX(40px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.slide.on{opacity:1;pointer-events:auto;transform:none}
+.slide.past{transform:translateX(-40px)}
+.slide.center{justify-content:center;align-items:center;text-align:center}
+.glow:before{content:"";position:absolute;inset:0;background:radial-gradient(45% 45% at 50% 50%,rgba(255,122,26,.18),transparent 70%);z-index:-1}
+.kicker{font:600 15px/1 "Space Grotesk";letter-spacing:.24em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:12px}
+.kicker i{width:34px;height:1px;background:var(--edge2)}
+h2{font-size:72px;margin:20px 0 14px;font-weight:700}
+.lede{color:var(--mute);font-size:22px;max-width:1000px}
+.grad{background:linear-gradient(100deg,#fff 0%,#fff 40%,#ffd0ad 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.or{color:var(--accent)}
+.card{background:var(--glass);border:1px solid var(--edge);border-radius:var(--r)}
+.st{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.st.in{opacity:1;transform:none}
+.tbd,.tbdv{outline:2px dashed rgba(255,122,26,.55);outline-offset:6px;border-radius:8px}
+/* title */
+.duo{display:flex;align-items:center;gap:22px;margin-bottom:34px}
+.duo img.av{width:120px;height:120px;border-radius:50%;border:2px solid rgba(255,255,255,.2);object-fit:cover;box-shadow:0 0 70px rgba(255,122,26,.3)}
+.duo .x{font:600 26px "Space Grotesk";color:var(--dim)}
+.duo .vv{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2a2230,#0c0b10);border:2px solid rgba(255,255,255,.2)}
+.duo .vv img{width:70px}
+h1{font-size:170px;font-weight:700}
+.t2{display:block;font-size:36px;font-weight:500;color:var(--mute);margin-top:22px;letter-spacing:-.01em}
+.hint{margin-top:50px;font:600 13px "Space Grotesk";letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+/* accomplishments */
+.accs{position:relative;flex:1;display:grid;place-items:center}
+.acc{position:absolute;text-align:center;opacity:0;transform:scale(.85);transition:opacity .5s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.acc.cur{opacity:1;transform:none}
+.acc .rank{font:700 22px "Space Grotesk";color:var(--dim);letter-spacing:.14em}
+.acc .atag{font:600 16px "Space Grotesk";letter-spacing:.2em;text-transform:uppercase;color:var(--c);margin-top:12px}
+.acc .av2{font:700 230px/1 "Space Grotesk";margin:16px 0 18px;color:var(--c);text-shadow:0 0 80px color-mix(in srgb,var(--c) 45%,transparent)}
+.acc .al2{font:500 22px Inter;color:var(--mute);margin-top:14px}
+.acc .al{font:500 32px "Space Grotesk";color:var(--ink)}
+.acc[data-a="7"] .av2{font-size:300px;background:linear-gradient(100deg,#fff,#ffb37a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 60px rgba(255,122,26,.5))}
+.chipsa{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;min-height:70px}
+.chipa{padding:12px 18px;border-radius:16px;border:1px solid var(--edge2);background:var(--glass);opacity:0;transform:translateY(10px);transition:all .45s;text-align:left}
+.chipa.in{opacity:1;transform:none}
+.chipa b{display:block;font:700 22px "Space Grotesk";color:var(--c)}
+.chipa span{font-size:13px;color:var(--mute)}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(980px) rotate(720deg)}}
+.cash{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.cash b{position:absolute;bottom:-80px;font:700 46px "Space Grotesk";color:#3ecf8e;text-shadow:0 0 24px rgba(62,207,142,.6);animation:rise ease-out forwards}
+@keyframes rise{0%{transform:translateY(0) scale(.6) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-1000px) scale(1.2) rotate(var(--r));opacity:0}}
+.fx{grid-template-columns:1fr 60px 1.5fr!important;margin-top:12px!important}
+.fx .card{padding:14px 22px!important;display:flex;align-items:center;gap:16px;min-height:64px}
+.fx .card .ps{flex:0 0 auto;width:auto}
+.fx .card .tx{flex:1 1 auto;min-width:0}
+.fx .l{font:600 22px "Space Grotesk"!important}
+.ps{flex:none;font:600 12px "Space Grotesk";letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.ps.done{background:rgba(62,207,142,.15);color:#3ecf8e}.ps.week{background:rgba(255,200,80,.14);color:#ffc850}.ps.qone{background:rgba(255,122,26,.15);color:#ff9a4d}
+.fxl{display:flex;gap:22px;margin:18px 0 6px;font:600 14px "Space Grotesk";color:var(--mute)}
+.fxl span{display:flex;align-items:center;gap:8px}.fxl i.ps{width:12px;height:12px;padding:0;display:inline-block;border-radius:50%}
+.fxl i.ps.done{background:#3ecf8e}.fxl i.ps.week{background:#ffc850}.fxl i.ps.qone{background:#ff9a4d}
+.mtree{display:grid;grid-template-columns:340px 1fr;gap:30px;margin-top:40px;align-items:start}
+.big1{height:100%;display:flex;flex-direction:column;justify-content:center}.big1 .v{font-size:72px!important}
+.sroot{padding:20px 26px;text-align:center;border-color:rgba(255,122,26,.4);max-width:420px;margin:0 auto}
+.sroot .tag{font:600 13px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.sroot .v{font:700 28px "Space Grotesk";margin-top:6px}
+.branches{width:100%;height:50px;display:block}
+.kids{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kids .mc{padding:22px}.kids .mc .v{font-size:38px}
+.vs{margin-top:60px;display:grid;gap:28px}
+.vrow{display:grid;grid-template-columns:120px 1fr 200px;align-items:center;gap:24px}
+.vrow .yr{font:600 28px "Space Grotesk";color:var(--mute)}
+.vrow b{font:700 56px "Space Grotesk";text-align:right}
+.vrow.big b{font-size:80px;color:#ffb37a}
+.vbar{height:56px;border-radius:14px;background:rgba(255,255,255,.04);overflow:hidden}
+.vbar i{display:block;height:100%;width:0;border-radius:14px;background:linear-gradient(90deg,#8a5a1a,#d28e05);transition:width 1.2s cubic-bezier(.2,.7,.2,1) .2s}
+.vrow.big .vbar{height:80px}.vrow.big .vbar i{background:linear-gradient(90deg,#d28e05,#ff7a1a);box-shadow:0 0 40px rgba(255,122,26,.5)}
+.vrow.in .vbar i{width:var(--w)}
+.vq{margin-top:48px;padding:26px 32px;font:500 28px "Space Grotesk"}.vq b{color:#ffb37a}.vq span{display:block;margin-top:8px;font:500 20px Inter;color:var(--mute)}
+.spg{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;margin-top:36px;flex:1;min-height:0}
+.sbars{display:flex;align-items:flex-end;gap:14px;height:460px;padding-top:30px}
+.sb{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px}
+.sb i{display:block;width:100%;height:0;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#3ecf8e,#00a888);transition:height .9s cubic-bezier(.2,.7,.2,1);transition-delay:inherit}
+.sb.in i{height:var(--h)}
+.sb em{font:600 15px "Space Grotesk";font-style:normal;color:var(--mute)}
+.sb span{font:600 15px "Space Grotesk";color:var(--mute);text-align:center;line-height:1.1;height:34px}.sb small{font-size:11px;color:#3ecf8e}
+.sstats{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:center}
+.ss{padding:24px}.ss b{display:block;font:700 40px "Space Grotesk";color:#3ecf8e}.ss span{font:500 17px Inter;color:var(--mute)}
+.tcg{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;flex:1}
+.tcl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tcl li{display:flex;gap:18px;align-items:center;padding:12px 22px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--edge);font:500 22px "Space Grotesk";color:var(--mute)}
+.tcl li b{width:34px;color:rgba(255,255,255,.35)}
+.tcl li.me{background:linear-gradient(90deg,rgba(255,122,26,.25),rgba(255,122,26,.06));border-color:rgba(255,122,26,.6);color:#fff;font-size:30px;font-weight:700;padding:18px 22px;box-shadow:0 0 50px rgba(255,122,26,.3)}
+.tcl li.me b{color:#ff7a1a}
+.rxg{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:50px}
+.rxc{padding:36px}.rxc .tag{font:600 15px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.rxc.hot{border-color:rgba(51,140,237,.6);box-shadow:0 0 60px rgba(51,140,237,.25)}.rxc.hot .tag{color:#5aa6ff}
+.rxn{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.rxn b{display:block;font:700 54px "Space Grotesk"}.rxc.hot .rxn b{color:#5aa6ff}.rxn span{color:var(--mute);font-size:18px}
+/* grids */
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.rc{padding:28px;border-top:4px solid var(--c)}
+.rc .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.rc h3{font-size:30px}
+.rc p{color:var(--mute);font-size:17px}
+.status{font:600 12px "Space Grotesk";letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.status.win{background:rgba(62,207,142,.15);color:#3ecf8e}.status.mid{background:rgba(255,200,80,.12);color:#ffc850}.status.lose{background:rgba(255,92,92,.12);color:#ff7b7b}
+.better{display:flex;gap:20px;margin-top:50px;justify-content:center}
+.better .card{padding:34px 40px;text-align:center;min-width:250px}
+.better .card b{display:block;font:700 54px "Space Grotesk";color:#3ecf8e}
+.better .card span{font:600 22px "Space Grotesk"}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;flex:1}
+.shot{border:2px dashed rgba(255,122,26,.45);border-radius:var(--r);display:grid;place-items:center;color:#ffb37a;font:600 18px "Space Grotesk";text-align:center;padding:20px;background:rgba(255,122,26,.03)}
+.fx{display:grid;grid-template-columns:1fr 70px 1.2fr;margin-top:16px}
+.fx .card{padding:20px 24px;font-size:18px;color:var(--mute)}
+.fx .card b{display:block;font:600 12px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+.fx .l{color:var(--ink);font:600 22px "Space Grotesk"}
+.fx .r{border-color:rgba(255,122,26,.35)}.fx .r b{color:var(--accent)}
+.fx .ar{display:grid;place-items:center;color:var(--accent);font-size:30px}
+.lesson{font:700 110px/1.05 "Space Grotesk"}
+.eq{display:flex;gap:20px;align-items:center;justify-content:center;margin-top:60px}
+.eq span{padding:20px 30px;border-radius:18px;border:1px solid var(--edge2);font:600 26px "Space Grotesk";background:var(--glass)}
+.eq i{color:var(--accent);font-style:normal;font-size:32px}
+.eq .x10{border-color:var(--accent);color:#ffb37a;box-shadow:0 0 50px rgba(255,122,26,.25)}
+.chg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.ch{padding:26px;border-top:4px solid var(--c)}
+.ch .tag{font:600 12px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.ch h3{font-size:30px;margin:8px 0 8px}
+.ch p{color:var(--mute);font-size:16px;min-height:48px}
+.ch .goal{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);font:600 18px "Space Grotesk"}
+.ch .goal span{display:block;font:600 11px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
+.chartbox{margin-top:30px;padding:28px 30px 18px;flex:1}
+.rpmchart{width:100%;height:440px;overflow:visible}
+.rpmchart .bl{font:600 14px "Space Grotesk";fill:var(--mute)}.rpmchart .mt{font:500 14px "Space Grotesk";fill:var(--dim)}.rpmchart .ml{font:700 18px "Space Grotesk";fill:#ffb37a}
+.rpmchart .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.4,.1,.2,1) .3s}
+.rpmchart .area{opacity:0;transition:opacity 1.2s ease 1.4s}.rpmchart .coin{opacity:0;transition:opacity .5s}
+.slide.on .ln{stroke-dashoffset:0}.slide.on .area,.slide.on .coin{opacity:1}
+.q1{display:grid;grid-template-columns:560px 1fr;gap:60px;align-items:center;flex:1}
+.fw{width:100%;height:auto}
+.fw .spin{transform-origin:260px 260px;animation:sp 30s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.fw text{font:600 15px "Space Grotesk";fill:var(--ink)}.fw .c1{font:700 40px "Space Grotesk";fill:#ff9a4d}.fw .c2{font:500 14px "Space Grotesk";fill:var(--mute)}
+.plan{list-style:none;display:grid;gap:20px;margin-top:26px;counter-reset:p}
+.plan li{padding-left:56px;position:relative;font-size:22px;color:var(--mute)}
+.plan li:before{counter-increment:p;content:counter(p,decimal-leading-zero);position:absolute;left:0;font:700 22px "Space Grotesk";color:var(--accent)}
+.plan b{color:var(--ink)}
+.subs{margin-top:40px;padding:40px}
+.subs .row{display:flex;justify-content:space-between;align-items:baseline}
+.subs .row b{font:700 64px "Space Grotesk"}.subs .row span{color:var(--mute);font-size:22px}
+.track{position:relative;height:26px;border-radius:999px;background:rgba(255,255,255,.06);margin-top:26px;overflow:hidden}
+.track i{position:absolute;top:0;bottom:0;border-radius:999px}
+.track .now{left:0;width:71%;background:linear-gradient(90deg,#ff7a1a,#ffb37a)}
+.track .add{left:71%;width:0;background:repeating-linear-gradient(45deg,rgba(255,122,26,.5) 0 10px,rgba(255,122,26,.2) 10px 20px);transition:width 1.6s cubic-bezier(.2,.7,.2,1) .5s}
+.slide.on .track .add{width:29%}
+.tks{display:flex;justify-content:space-between;margin-top:12px;font:600 15px "Space Grotesk";color:var(--dim)}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
+.gc{padding:26px}.gc .ic{font:700 44px "Space Grotesk";color:var(--accent)}.gc h3{font-size:22px;margin:10px 0 4px}.gc p{color:var(--mute);font-size:16px}
+.money{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+.mc{padding:30px;border-top:4px solid var(--c)}
+.mc .tag{font:600 13px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.mc .v{font:700 52px/1 "Space Grotesk";margin:18px 0 8px}
+.mc .per{color:var(--mute)}
+.mc .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.06);margin-top:24px;overflow:hidden}
+.mc .bar i{display:block;height:100%;width:0;background:var(--c);border-radius:999px;transition:width 1.4s cubic-bezier(.2,.7,.2,1) .4s}
+.slide.on .mc .bar i{width:var(--w)}
+.mnote{margin-top:22px;color:var(--dim);font-size:16px}
+.part{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;margin-top:40px}
+.part .card{padding:34px}
+.part .tag{font:600 12px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}.part .t2{color:var(--dim)}
+.part h3{font-size:30px;margin:8px 0 20px}
+.part ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px}.part .one ul{grid-template-columns:1fr}
+.part li{color:var(--mute);font-size:18px;padding-left:24px;position:relative}
+.part li:before{content:"";position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:var(--accent)}.part .one li:before{background:var(--edge2)}
+.part li b{color:var(--ink)}
+.cad{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.cd{padding:36px;text-align:center;position:relative;overflow:hidden}
+.cd .ring{width:150px;height:150px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--edge2);position:relative}
+.cd .ring:after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid transparent;border-top-color:var(--accent);animation:sp var(--d) linear infinite}
+.cd .ring b{font:700 44px "Space Grotesk"}.cd .ring small{display:block;font:600 12px "Space Grotesk";letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.cd .cn{position:absolute;left:24px;top:20px;font:700 22px "Space Grotesk";color:rgba(255,122,26,.55)}
+.cd h3{font-size:28px;margin-bottom:12px}.cd p{color:var(--mute);font-size:17px}
+.ns{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:50px}
+.nsc{padding:30px}.nsc .n{font:700 52px "Space Grotesk";color:rgba(255,122,26,.4)}.nsc h3{font-size:24px;margin:10px 0 8px}.nsc p{color:var(--mute);font-size:17px}
+.end h2{font-size:130px}
+/* chrome */
+#bar{position:fixed;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#ff7a1a,#ffb37a);transition:width .4s}
+#hud{position:fixed;right:22px;bottom:16px;font:600 12px "Space Grotesk";letter-spacing:.16em;color:var(--dim);display:flex;gap:14px;align-items:center}
+#hud button:hover{background:rgba(255,122,26,.2);color:#fff}
+#hud button{background:rgba(255,255,255,.08);border:1px solid var(--edge2);color:var(--ink);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:15px}
+.brandmark{position:fixed;left:22px;bottom:16px;font:600 12px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+</style></head><body>
+<div id="vp"><div id="stage">
+
+<section class="slide center glow">
+  <div class="duo"><img class="av" src="/potential/tyler-vitelli/img/tyler.jpg" alt=""><span class="x">×</span><div class="vv"><img src="/v/img/icon.png" alt=""></div></div>
+  <div class="kicker"><i></i>Prepared for Tyler Vitelli<i></i></div>
+  <h1><span class="grad">The 2027 Run</span><span class="t2">2026 was the build. 2027 is the run.</span></h1>
+</section>
+
+<section class="slide center glow">
+  <div class="kicker"><i></i>Part 1<i></i></div>
+  <h2 style="font-size:120px">What did we do<br>in <span class="or">2026?</span></h2>
+</section>
+
+<section class="slide" data-steps="7">
+  <div class="kicker"><i></i>2026 · The highlights</div>
+  <div class="accs"><div class="confetti" id="conf"></div><div class="cash" id="cash"></div><div class="acc" data-a="1" style="--c:#e76624"><div class="rank">#7</div><div class="atag">Compilations</div><div class="av2">270K+</div><div class="al">views on each of the last two compilations</div><div class="al2">274K and 340K, and still climbing</div></div><div class="acc cashy" data-a="2" style="--c:#338ced"><div class="rank">#6</div><div class="atag">Reaction</div><div class="av2">$116K</div><div class="al">made on the reaction channel in the last 90 days</div><div class="al2">$68K of it in the last 28 days alone. And we're just getting started.</div></div><div class="acc" data-a="3" style="--c:#d28e05"><div class="rank">#5</div><div class="atag">Main channel</div><div class="av2">~3x</div><div class="al">long-form views on the main channel</div><div class="al2">94.5M in 2025 → 276M in 2026</div></div><div class="acc cashy" data-a="4" style="--c:#00a888"><div class="rank">#4</div><div class="atag">Spotify</div><div class="av2">$90K+</div><div class="al">made on Spotify in its first 10 months</div><div class="al2">Top 1% of all video podcasts on Spotify</div></div><div class="acc" data-a="5" style="--c:#00a888"><div class="rank">#3</div><div class="atag">Spotify</div><div class="av2">100K</div><div class="al">people had you as their #1 podcast</div></div><div class="acc" data-a="6" style="--c:#00a888"><div class="rank">#2</div><div class="atag">Spotify</div><div class="av2">#27</div><div class="al">overall podcast on Spotify</div><div class="al2">On 11 charts in 8 countries</div></div><div class="acc" data-a="7" style="--c:#ff7a1a"><div class="rank">#1</div><div class="atag">The big one</div><div class="av2">#10</div><div class="al">top creator in the US in 2026</div><div class="al2">YouTube's year-end list, by subscribers gained</div></div></div>
+  <div class="chipsa"><div class="chipa" data-a="2" style="--c:#e76624"><b>270K+</b><span>Compilations</span></div><div class="chipa" data-a="3" style="--c:#338ced"><b>$116K</b><span>Reaction</span></div><div class="chipa" data-a="4" style="--c:#d28e05"><b>~3x</b><span>Main channel</span></div><div class="chipa" data-a="5" style="--c:#00a888"><b>$90K+</b><span>Spotify</span></div><div class="chipa" data-a="6" style="--c:#00a888"><b>100K</b><span>Spotify</span></div><div class="chipa" data-a="7" style="--c:#00a888"><b>#27</b><span>Spotify</span></div></div>
+</section>
+
+<section class="slide" data-steps="6">
+  <div class="kicker"><i></i>2026 · Channel by channel</div>
+  <h2>A lot better than 2025.</h2>
+  <div class="rv"><div class="card rc st" data-s="1" style="--c:#d28e05"><div class="top"><h3>Main channel</h3><span class="status win">Win</span></div><p>Better editors, a better designer and a cheap but amazing sketch artist.</p></div><div class="card rc st" data-s="2" style="--c:#00a888"><div class="top"><h3>Spotify</h3><span class="status win">Win</span></div><p>Launched this year. Hit #27 overall podcast.</p></div><div class="card rc st" data-s="3" style="--c:#338ced"><div class="top"><h3>Reaction</h3><span class="status win">Win</span></div><p>Launched in September. December took off.</p></div><div class="card rc st" data-s="4" style="--c:#e76624"><div class="top"><h3>Compilations</h3><span class="status win">Win</span></div><p>Just launched. 270K+ views on each of the last two.</p></div><div class="card rc st" data-s="5" style="--c:#8b6cff"><div class="top"><h3>Gaming</h3><span class="status mid">Paused</span></div><p>Two short runs, June–August and November. It did okay.</p></div><div class="card rc st" data-s="6" style="--c:#ff5c5c"><div class="top"><h3>GTA</h3><span class="status lose">Didn't work</span></div><p>We tried it and it flopped. That's how we find what works.</p></div></div>
+</section>
+
+<section class="slide center">
+  <div class="kicker"><i></i>2026 · Across the board<i></i></div>
+  <h2 style="font-size:96px">Everything got better.</h2>
+  <div class="better"><div class="card"><b>↑</b><span>Quality</span></div><div class="card"><b>↑</b><span>Communication</span></div><div class="card"><b>↑</b><span>The team</span></div><div class="card"><b>↑</b><span>Views</span></div></div>
+  <p class="lede" style="margin-top:40px">And we're going to keep improving all of it.</p>
+</section>
+
+<section class="slide" data-steps="2">
+  <div class="kicker"><i></i>The receipts · Main channel</div>
+  <h2>Almost 3x the views.</h2>
+  <p class="lede">Long-form views only. No Shorts.</p>
+  <div class="vs">
+    <div class="vrow st" data-s="1"><span class="yr">2025</span><div class="vbar"><i style="--w:34%"></i></div><b>94.5M</b></div>
+    <div class="vrow st big" data-s="2"><span class="yr">2026</span><div class="vbar"><i style="--w:100%"></i></div><b>276M</b></div>
+  </div>
+  <div class="card vq st" data-s="2">Our best days in 2025 hit about <b>1M views</b>. Now that's a slow day. <span>Last 90 days alone: 124.9M.</span></div>
+</section>
+
+<section class="slide" data-steps="2">
+  <div class="kicker"><i></i>The receipts · Reaction</div>
+  <h2>Launched in September. Now look.</h2>
+  <div class="rxg">
+    <div class="card rxc st" data-s="1"><div class="tag">Last 90 days</div><div class="rxn"><div><b>$116K</b><span>revenue</span></div><div><b>19.4M</b><span>views</span></div><div><b>+83K</b><span>subscribers</span></div></div></div>
+    <div class="card rxc hot st" data-s="2"><div class="tag">Last 28 days</div><div class="rxn"><div><b>$68K</b><span>revenue</span></div><div><b>12.4M</b><span>views</span></div><div><b>+38K</b><span>subscribers</span></div></div></div>
+  </div>
+  <p class="lede st" data-s="2" style="margin-top:36px">Over half the 90-day money came in the last 4 weeks. Peak days now hit 1.2M views.</p>
+</section>
+
+<section class="slide" data-steps="1">
+  <div class="kicker"><i></i>The receipts · Spotify</div>
+  <h2>$90,439 in 10 months.</h2>
+  <div class="spg">
+    <div class="sbars"><div class="sb st" data-s="1" style="--h:8.4%;transition-delay:0.00s"><em>$1.3K</em><i></i><span>Mar</span></div><div class="sb st" data-s="1" style="--h:16.5%;transition-delay:0.07s"><em>$2.5K</em><i></i><span>Apr</span></div><div class="sb st" data-s="1" style="--h:30.8%;transition-delay:0.14s"><em>$4.6K</em><i></i><span>May</span></div><div class="sb st" data-s="1" style="--h:73.1%;transition-delay:0.21s"><em>$11.0K</em><i></i><span>Jun</span></div><div class="sb st" data-s="1" style="--h:78.1%;transition-delay:0.28s"><em>$11.7K</em><i></i><span>Jul</span></div><div class="sb st" data-s="1" style="--h:92.6%;transition-delay:0.35s"><em>$13.9K</em><i></i><span>Aug</span></div><div class="sb st" data-s="1" style="--h:66.4%;transition-delay:0.42s"><em>$10.0K</em><i></i><span>Sep</span></div><div class="sb st" data-s="1" style="--h:82.7%;transition-delay:0.49s"><em>$12.4K</em><i></i><span>Oct</span></div><div class="sb st" data-s="1" style="--h:97.1%;transition-delay:0.56s"><em>$14.6K</em><i></i><span>Nov</span></div><div class="sb st" data-s="1" style="--h:57.4%;transition-delay:0.63s"><em>$8.6K</em><i></i><span>Dec<br><small>so far</small></span></div></div>
+    <div class="sstats">
+      <div class="card ss"><b>Top 1%</b><span>of video podcasts on Spotify</span></div>
+      <div class="card ss"><b>#1 show</b><span>for 100K fans</span></div>
+      <div class="card ss"><b>70.3M</b><span>minutes listened</span></div>
+      <div class="card ss"><b>149</b><span>countries</span></div>
+    </div>
+  </div>
+  <p class="mnote">December is only Dec 1–23 so far. November was the best month yet at $14.6K.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker"><i></i>The receipts · YouTube 2026</div>
+  <div class="tcg">
+    <div><h2>Top 10 creators in the US.</h2><p class="lede">YouTube's 2026 year-end list, ranked by subscribers gained. Right there with MrBeast and IShowSpeed.</p></div>
+    <ol class="tcl"><li class=""><b>1</b>LouisAyy</li><li class=""><b>2</b>Turning Point USA</li><li class=""><b>3</b>MrBeast</li><li class=""><b>4</b>His Story</li><li class=""><b>5</b>IShowSpeed</li><li class=""><b>6</b>Serena Neel</li><li class=""><b>7</b>Cam2r</li><li class=""><b>8</b>Cadel and Mia</li><li class=""><b>9</b>yoangelolo</li><li class="me"><b>10</b>Tyler Vitelli</li></ol>
+  </div>
+</section>
+
+<section class="slide" data-steps="5">
+  <div class="kicker"><i></i>What you told us</div>
+  <h2>We heard you.</h2>
+  <p class="lede">Some of this is already fixed. The rest gets fixed in Q1.</p>
+  <div class="fxl"><span><i class="ps done"></i>Fixed</span><span><i class="ps week"></i>This week</span><span><i class="ps qone"></i>Q1</span></div>
+  <div><div class="fx st" data-s="1"><div class="card l">Quality</div><div class="ar">→</div><div class="card r"><span class="ps done">Fixed</span><span class="tx">Better editors, a better designer and a sketch artist.</span></div></div><div class="fx st" data-s="2"><div class="card l">Main channel delays</div><div class="ar">→</div><div class="card r"><span class="ps week">This week</span><span class="tx">A call with the designer to lock in deadlines.</span></div></div><div class="fx st" data-s="3"><div class="card l">Reaction delays</div><div class="ar">→</div><div class="card r"><span class="ps qone">Q1</span><span class="tx">A new editor who doesn't miss. Posting every day.</span></div></div><div class="fx st" data-s="4"><div class="card l">Reaction design</div><div class="ar">→</div><div class="card r"><span class="ps qone">Q1</span><span class="tx">A full-time reaction designer. We lead, not copy.</span></div></div><div class="fx st" data-s="5"><div class="card l">The best talent</div><div class="ar">→</div><div class="card r"><span class="ps qone">Q1 + ongoing</span><span class="tx">Talent first. We replace anyone who isn't the best.</span></div></div></div>
+</section>
+
+<section class="slide center glow">
+  <div class="kicker"><i></i>The big lesson<i></i></div>
+  <div class="lesson">Talent is worth<br>more than <span class="or">money.</span></div>
+  <div class="eq"><span>The best talent</span><i>→</i><span>The best videos</span><i>→</i><span class="x10">The money back, 10x</span></div>
+</section>
+
+<section class="slide center glow">
+  <div class="kicker"><i></i>Part 2<i></i></div>
+  <h2 style="font-size:120px">The <span class="or">2027</span> run.</h2>
+</section>
+
+<section class="slide">
+  <div class="kicker"><i></i>2027 · Channel by channel</div>
+  <h2>Where each one is headed.</h2>
+  <div class="chg">
+    <div class="card ch" style="--c:#d28e05"><div class="tag">Main channel</div><h3>Keep growing</h3><p>Better stories, better quality. No flatlining.</p><div class="goal"><span>Goal</span>Operate like a top-10 channel</div></div>
+    <div class="card ch" style="--c:#338ced"><div class="tag">Reaction</div><h3>Post every day</h3><p>A better team, better editors, a new post every day.</p><div class="goal"><span>Goal</span>$250K+ a month</div></div>
+    <div class="card ch" style="--c:#00a888"><div class="tag">Spotify</div><h3>Scale it up</h3><p>2–3 more accounts, already started.</p><div class="goal"><span>Goal</span>$40K+ a month</div></div>
+    <div class="card ch" style="--c:#e76624"><div class="tag">Reaction compilations</div><h3>Run it up</h3><p>Ride the 270K+ momentum, then launch a second.</p><div class="goal"><span>Goal</span>$100K+ a month</div></div>
+    <div class="card ch" style="--c:#1877f2"><div class="tag">Facebook</div><h3>Start printing</h3><p>A brand-new revenue stream, starting now.</p><div class="goal"><span>Goal</span>Six figures a year</div></div>
+    <div class="card ch" style="--c:#ff7a1a"><div class="tag">Behind it all</div><h3>Void</h3><p>Fix it all. Our software, upgraded every quarter.</p><div class="goal"><span>Goal</span>2.0 now, 3.0 next</div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker"><i></i>2027 · Why Q1 matters</div>
+  <h2>Fix everything while views are cheap.</h2>
+  <p class="lede">After December 25, RPMs drop about 50%. By January, a view can be worth up to 3x less than at the peak.</p>
+  <div class="card chartbox"><svg class="rpmchart" viewBox="0 0 1000 280" preserveAspectRatio="none">
+<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".45"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></linearGradient></defs>
+<rect x="20.0" y="30" width="240.0" height="210" fill="#ffffff0a"/><text x="140.0" y="20" text-anchor="middle" class="bl">Q1 · Experiment</text><rect x="260.0" y="30" width="240.0" height="210" fill="#ffffff05"/><text x="380.0" y="20" text-anchor="middle" class="bl">Q2 · Lock the brand</text><line x1="260.0" x2="260.0" y1="30" y2="240" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 4"/><rect x="500.0" y="30" width="240.0" height="210" fill="#ff7a1a0c"/><text x="620.0" y="20" text-anchor="middle" class="bl">Q3 · Go bigger</text><line x1="500.0" x2="500.0" y1="30" y2="240" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 4"/><rect x="740.0" y="30" width="240.0" height="210" fill="#ff7a1a1c"/><text x="860.0" y="20" text-anchor="middle" class="bl">Q4 · Go all out</text><line x1="740.0" x2="740.0" y1="30" y2="240" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 4"/><path class="area" d="M20.0,156.0 L107.3,147.6 L194.5,135.8 L281.8,125.8 L369.1,122.4 L456.4,119.0 L543.6,122.4 L630.9,115.7 L718.2,105.6 L805.5,88.8 L892.7,72.0 L980.0,41.8 L980.0,240 L20,240 Z" fill="url(#ag)"/><path class="ln" d="M20.0,156.0 L107.3,147.6 L194.5,135.8 L281.8,125.8 L369.1,122.4 L456.4,119.0 L543.6,122.4 L630.9,115.7 L718.2,105.6 L805.5,88.8 L892.7,72.0 L980.0,41.8" fill="none" stroke="#ff9a4d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/><g class="coin" style="transition-delay:0.40s"><circle cx="20.0" cy="156.0" r="7" fill="#ff7a1a"/><text x="20.0" y="140.0" text-anchor="middle" class="ml">$</text></g><g class="coin" style="transition-delay:1.00s"><circle cx="456.4" cy="119.0" r="7" fill="#ff7a1a"/><text x="456.4" y="103.0" text-anchor="middle" class="ml">$$</text></g><g class="coin" style="transition-delay:1.48s"><circle cx="805.5" cy="88.8" r="7" fill="#ff7a1a"/><text x="805.5" y="72.8" text-anchor="middle" class="ml">$$$</text></g><g class="coin" style="transition-delay:1.72s"><circle cx="980.0" cy="41.8" r="7" fill="#ff7a1a"/><text x="980.0" y="25.8" text-anchor="middle" class="ml">$$$$</text></g><text x="20.0" y="262" text-anchor="middle" class="mt">J</text><text x="107.3" y="262" text-anchor="middle" class="mt">F</text><text x="194.5" y="262" text-anchor="middle" class="mt">M</text><text x="281.8" y="262" text-anchor="middle" class="mt">A</text><text x="369.1" y="262" text-anchor="middle" class="mt">M</text><text x="456.4" y="262" text-anchor="middle" class="mt">J</text><text x="543.6" y="262" text-anchor="middle" class="mt">J</text><text x="630.9" y="262" text-anchor="middle" class="mt">A</text><text x="718.2" y="262" text-anchor="middle" class="mt">S</text><text x="805.5" y="262" text-anchor="middle" class="mt">O</text><text x="892.7" y="262" text-anchor="middle" class="mt">N</text><text x="980.0" y="262" text-anchor="middle" class="mt">D</text></svg></div>
+</section>
+
+<section class="slide">
+  <div class="kicker"><i></i>2027 · Next 3 months</div>
+  <div class="q1">
+    <div><svg class="fw" viewBox="0 0 520 520">
+<circle cx="260" cy="260" r="185" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="2"/>
+<circle class="spin" cx="260" cy="260" r="185" fill="none" stroke="#ff7a1a" stroke-width="2" stroke-dasharray="6 14" opacity=".6"/>
+<circle r="7" fill="#ffb37a"><animateMotion dur="6s" repeatCount="indefinite" path="M260,75 a185,185 0 1,1 -0.1,0"/></circle>
+<circle cx="260" cy="260" r="92" fill="rgba(255,122,26,.08)" stroke="rgba(255,122,26,.3)"/>
+<text x="260" y="254" text-anchor="middle" class="c1">Q1</text><text x="260" y="282" text-anchor="middle" class="c2">get everything ready</text>
+<g class="fwn" style="transition-delay:0.20s"><rect x="185" y="51" width="150" height="48" rx="24" fill="#16151a" stroke="rgba(255,122,26,.55)"/><text x="260" y="80" text-anchor="middle">Amazing talent</text></g><g class="fwn" style="transition-delay:0.35s"><rect x="361" y="179" width="150" height="48" rx="24" fill="#16151a" stroke="rgba(255,122,26,.55)"/><text x="436" y="208" text-anchor="middle">Better videos</text></g><g class="fwn" style="transition-delay:0.50s"><rect x="294" y="386" width="150" height="48" rx="24" fill="#16151a" stroke="rgba(255,122,26,.55)"/><text x="369" y="415" text-anchor="middle">More views</text></g><g class="fwn" style="transition-delay:0.65s"><rect x="76" y="386" width="150" height="48" rx="24" fill="#16151a" stroke="rgba(255,122,26,.55)"/><text x="151" y="415" text-anchor="middle">Money in</text></g><g class="fwn" style="transition-delay:0.80s"><rect x="9" y="179" width="150" height="48" rx="24" fill="#16151a" stroke="rgba(255,122,26,.55)"/><text x="84" y="208" text-anchor="middle">Reinvest everything</text></g></svg></div>
+    <div>
+      <h2>The plan for <span class="or">Q1.</span></h2>
+      <p class="lede">Every quarter, a new 3-month plan. This one:</p>
+      <ul class="plan">
+        <li><b>Hire generational talent</b>: a reaction editor who never misses, and a full-time reaction designer.</li>
+        <li><b>Fix the delays</b>: designer deadlines locked this week.</li>
+        <li><b>Experiment</b> with new reaction formats.</li>
+        <li><b>Launch</b> new Spotify accounts and grow compilations.</li>
+        <li><b>Integrate Void 2.0 and start on 3.0.</b> With AI moving this fast, we upgrade every quarter.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker"><i></i>2027 goals · The channel</div>
+  <h2>Operate like a <span class="or">top-10 channel.</span></h2>
+  <div class="card subs"><div class="row"><b>15M subscribers</b><span>+4.4M in one year</span></div><div class="track"><i class="now"></i><i class="add"></i></div><div class="tks"><span>0</span><span>Today: 10.6M</span><span>15M</span></div></div>
+  <div class="g4">
+    <div class="card gc"><div class="ic">#10</div><h3>Top 10 again</h3><p>We did it in 2026. Now we stay there.</p></div>
+    <div class="card gc"><div class="ic">★</div><h3>The best quality</h3><p>Every video, every channel.</p></div>
+    <div class="card gc"><div class="ic">0</div><h3>Missed deadlines</h3><p>No more delays. Period.</p></div>
+    <div class="card gc"><div class="ic">↑</div><h3>Improve everything</h3><p>Never skip out on anything.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker"><i></i>2027 goals · The money</div>
+  <h2>By the end of 2027.</h2>
+  <div class="mtree">
+    <div class="card mc big1" style="--c:#338ced;--w:100%"><div class="tag">Reaction</div><div class="v">$250K+</div><div class="per">a month</div><div class="bar"><i></i></div></div>
+    <div class="synd">
+      <div class="card sroot"><div class="tag">Syndication</div><div class="v">Your videos, everywhere</div></div>
+      <svg class="branches" viewBox="0 0 900 70" preserveAspectRatio="none"><path d="M450 0 V30 M110 70 V30 H790 V70 M340 30 V70 M560 30 V70" fill="none" stroke="rgba(255,122,26,.5)" stroke-width="2"/></svg>
+      <div class="kids">
+        <div class="card mc" style="--c:#e76624;--w:40%"><div class="tag">Compilations</div><div class="v">$100K+</div><div class="per">a month</div><div class="bar"><i></i></div></div>
+        <div class="card mc" style="--c:#00a888;--w:16%"><div class="tag">Spotify</div><div class="v">$40K+</div><div class="per">a month</div><div class="bar"><i></i></div></div>
+        <div class="card mc" style="--c:#1877f2;--w:8%"><div class="tag">Facebook</div><div class="v">6 figures</div><div class="per">a year</div><div class="bar"><i></i></div></div>
+        <div class="card mc" style="--c:#8b6cff;--w:4%"><div class="tag">+ Others</div><div class="v">Testing</div><div class="per">new platforms</div><div class="bar"><i></i></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="mnote">Goals, not guarantees. The main channel isn't included.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker"><i></i>Better partners</div>
+  <h2>What each of us owns.</h2>
+  <div class="part">
+    <div class="card"><div class="tag">Our responsibility</div><h3>What you can expect from us</h3><ul>
+      <li><b>The best team.</b> We find the best people, period.</li><li><b>The best software.</b> Void, upgraded every quarter.</li>
+      <li><b>Better quality.</b> Every channel.</li><li><b>Better results.</b> That's the point.</li>
+      <li><b>No more delays.</b> On time, every time.</li></ul></div>
+    <div class="card one"><div class="tag t2">Your side</div><h3>What we need from you</h3><ul>
+      <li><b>Keep filming.</b> That's the main thing.</li>
+      <li><b>As much feedback as possible.</b> We want to keep improving.</li>
+      <li><b>Payouts on time.</b> Fund the payout account on schedule, so great talent stays.</li></ul></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker"><i></i>Staying in sync</div>
+  <h2>Three calls. Always on the same page.</h2>
+  <div class="cad">
+    <div class="card cd"><div class="cn">01</div><div class="ring" style="--d:8s"><div><b>1</b><small>month</small></div></div><h3>Monthly review</h3><p>P&amp;L, finances, payouts and everything money.</p></div>
+    <div class="card cd"><div class="cn">02</div><div class="ring" style="--d:4s"><div><b>2</b><small>weeks</small></div></div><h3>Catch-ups</h3><p>How everything's going. What we like and don't like on each channel.</p></div>
+    <div class="card cd"><div class="cn">03</div><div class="ring" style="--d:16s"><div><b>3</b><small>months</small></div></div><h3>Quarterly plans</h3><p>4 a year. Where everything stands, new goals, and the next 3-month plan.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker"><i></i>Next steps</div>
+  <h2>Starting now.</h2>
+  <div class="ns">
+    <div class="card nsc"><div class="n">01</div><h3>Find generational talent</h3><p>Actually great, and never late.</p></div>
+    <div class="card nsc"><div class="n">02</div><h3>Build team culture</h3><p>A team that treats your channels like their own.</p></div>
+    <div class="card nsc"><div class="n">03</div><h3>Payouts on schedule</h3><p>Dates everyone can count on.</p></div>
+    <div class="card nsc"><div class="n">04</div><h3>Integrate Void 2.0</h3><p>Then start on 3.0.</p></div>
+    <div class="card nsc"><div class="n">05</div><h3>Start the calls</h3><p>Monthly, biweekly and quarterly, from January.</p></div>
+  </div>
+</section>
+
+<section class="slide center glow end">
+  <div class="kicker"><i></i>Let's go<i></i></div>
+  <h2>2027 is <span class="grad">ours<br>for the taking.</span></h2>
+</section>
+
+</div></div>
+<div id="bar"></div>
+<div class="brandmark">Tyler × Visual Vortex · Private</div>
+<div id="hud"><button id="rs" aria-label="Restart" title="Restart (R)">↺</button><button id="pv" aria-label="Back" title="Back (←)">←</button><span id="ct"></span><button id="nx" aria-label="Next">→</button><button id="fs" aria-label="Full screen">⛶</button></div>
+<script>
+const stage=document.getElementById("stage"),S=[...document.querySelectorAll(".slide")];
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform="scale("+k+")"}
+addEventListener("resize",fit);fit();
+let i=0,s=0;
+const steps=el=>+(el.dataset.steps||0);
+function confetti(){const c=document.getElementById("conf");c.innerHTML="";const col=["#ff7a1a","#ffb37a","#fff","#3ecf8e","#338ced"];for(let k=0;k<90;k++){const e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.background=col[k%col.length];e.style.animationDuration=(1.6+Math.random()*1.8)+"s";e.style.animationDelay=Math.random()*.4+"s";c.appendChild(e)}}
+function cash(){const c=document.getElementById("cash");c.innerHTML="";const g=["$","💸","$","💵","$"];for(let k=0;k<40;k++){const e=document.createElement("b");e.textContent=g[k%g.length];e.style.left=Math.random()*100+"%";e.style.setProperty("--r",(Math.random()*80-40)+"deg");e.style.animationDuration=(1.6+Math.random()*1.4)+"s";e.style.animationDelay=Math.random()*.6+"s";e.style.fontSize=(30+Math.random()*40)+"px";c.appendChild(e)}}
+function render(){
+  S.forEach((el,k)=>{el.classList.toggle("on",k===i);el.classList.toggle("past",k<i)});
+  const el=S[i];
+  el.querySelectorAll(".st").forEach(x=>x.classList.toggle("in",+x.dataset.s<=s));
+  el.querySelectorAll(".acc").forEach(x=>x.classList.toggle("cur",+x.dataset.a===s));
+  el.querySelectorAll(".chipa").forEach(x=>x.classList.toggle("in",+x.dataset.a<=s));
+  if(el.querySelector(".acc[data-a='7']")&&s===7)confetti();
+  const cur=el.querySelector(".acc.cur");if(cur&&cur.classList.contains("cashy"))cash();
+  document.getElementById("ct").textContent=(i+1)+" / "+S.length;
+  document.getElementById("bar").style.width=((i+1)/S.length*100)+"%";
+  history.replaceState(null,"","#"+(i+1));
+}
+function next(){const n=steps(S[i]);if(s<n){s++;render();return}if(i<S.length-1){i++;s=steps(S[i])&&S[i].querySelector(".acc")?1:0;if(steps(S[i])&&!S[i].querySelector(".acc"))s=0;render()}}
+function prev(){if(s>(S[i].querySelector(".acc")?1:0)){s--;render();return}if(i>0){i--;s=steps(S[i]);render()}}
+addEventListener("keydown",e=>{if(["ArrowRight","ArrowDown"," ","PageDown","Enter"].includes(e.key)){e.preventDefault();next()}else if(["ArrowLeft","ArrowUp","PageUp"].includes(e.key)){e.preventDefault();prev()}else if(e.key==="f")toggleFs();else if(e.key==="r"){i=0;s=0;render()}});
+document.getElementById("vp").addEventListener("click",e=>{e.clientX<innerWidth*0.3?prev():next()});
+document.getElementById("rs").onclick=e=>{e.stopPropagation();i=0;s=0;render()};
+document.getElementById("nx").onclick=e=>{e.stopPropagation();next()};
+document.getElementById("pv").onclick=e=>{e.stopPropagation();prev()};
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+document.getElementById("fs").onclick=e=>{e.stopPropagation();toggleFs()};
+const hp=location.hash.slice(1).split("."),h=parseInt(hp[0]);if(h>0&&h<=S.length){i=h-1;s=hp[1]!==undefined?parseInt(hp[1]):steps(S[i])}
+render();
+</script>
+</body></html>
