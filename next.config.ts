@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
         { source: '/potential/:slug', destination: '/potential/:slug/index.html' },
         // Sub-pages: /potential/<client>/<page> (no dot, so files like actors.json still load).
         { source: '/potential/:slug/:page([a-z0-9-]+)', destination: '/potential/:slug/:page/index.html' },
+        // Partner pages: /partner/<client>/<page> (static HTML in public/partner/<client>/).
+        { source: '/partner/:slug/:page([a-z0-9-]+)', destination: '/partner/:slug/:page/index.html' },
       ],
       afterFiles: [
         { source: '/p', destination: '/p.html' },
