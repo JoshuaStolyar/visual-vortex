@@ -10,8 +10,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--bg);color:var(--ink);font:400 18px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05}
-#vp{position:fixed;inset:0;display:grid;place-items:center}
-#stage{position:relative;width:1600px;height:900px;transform-origin:center}
+#vp{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center}
 .slide{position:absolute;inset:0;padding:90px 110px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateX(40px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
 .slide.on{opacity:1;pointer-events:auto;transform:none}
 .slide.past{transform:translateX(-40px)}
@@ -416,7 +416,7 @@ h1{font-size:170px;font-weight:700}
 <div id="hud"><button id="rs" aria-label="Restart" title="Restart (R)">↺</button><button id="pv" aria-label="Back" title="Back (←)">←</button><span id="ct"></span><button id="nx" aria-label="Next">→</button><button id="fs" aria-label="Full screen">⛶</button></div>
 <script>
 const stage=document.getElementById("stage"),S=[...document.querySelectorAll(".slide")];
-function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform="scale("+k+")"}
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform="translate(-50%,-50%) scale("+k+")"}
 addEventListener("resize",fit);fit();
 let i=0,s=0;
 const steps=el=>+(el.dataset.steps||0);
