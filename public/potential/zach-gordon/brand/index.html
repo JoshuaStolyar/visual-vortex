@@ -167,6 +167,16 @@ h1 .t2{display:block;font-size:clamp(20px,2.6vw,32px);font-weight:500;color:var(
 .plan{counter-reset:pl}.plan li{padding-left:40px!important}.plan li:before{counter-increment:pl;content:counter(pl,decimal-leading-zero)!important;width:auto!important;height:auto!important;background:none!important;top:0!important;font:700 14px "Space Grotesk";color:var(--accent)}
 .rpmcap{margin-top:14px;font-size:13px;color:var(--dim)}
 
+.exp{padding:32px;border-top:3px solid var(--edge2)}
+.exp.us{border-top-color:var(--accent)}
+.exp .tag{font:600 11px "Space Grotesk";letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.exp.us .tag{color:var(--accent)}
+.exp h3{font-size:28px;margin:10px 0 18px}
+.exp ul{list-style:none;display:grid;gap:14px}
+.exp li{color:var(--mute);font-size:15px;padding-left:22px;position:relative}
+.exp li:before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--edge2)}
+.exp.us li:before{background:var(--accent)}
+.exp li b{color:var(--ink)}
 /* questions */
 .qs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:40px}
 @media(max-width:900px){.qs{grid-template-columns:1fr}}
@@ -194,7 +204,7 @@ footer{padding:30px 0 50px;text-align:center;color:var(--dim);font-size:13px}
 <body>
 <div class="private">Private · for Zach</div>
 <nav class="top" id="nav">
-  <a href="#heard">You said</a><a href="#who">Who you are</a><a href="#brand">The brand</a><a href="#audience">Audience</a><a href="#channels">Channels</a><a href="#rules">The rules</a><a href="#now">The year</a><a href="#ideas">Strategy</a>
+  <a href="#heard">You said</a><a href="#who">Who you are</a><a href="#brand">The brand</a><a href="#audience">Audience</a><a href="#channels">Channels</a><a href="#rules">The rules</a><a href="#now">The year</a><a href="#ideas">Strategy</a><a href="#after">Next steps</a>
 </nav>
 
 <!-- HERO -->
@@ -385,11 +395,30 @@ footer{padding:30px 0 50px;text-align:center;color:var(--dim);font-size:13px}
 </div></section>
 
 
+<!-- AFTER -->
+<section id="after"><div class="wrap">
+  <div class="kicker reveal"><i></i>09 · After the call</div>
+  <h2 class="reveal">Next steps.</h2>
+  <div class="g2">
+    <div class="card exp reveal"><div class="tag">What we need from you</div><h3>Honestly? Just film.</h3><ul>
+      <li><b>Film.</b> That's the main job. We handle the rest.</li>
+      <li><b>Give us feedback.</b> As much as possible, on anything we could do better. We want to learn from you.</li>
+      <li><b>Keep being willing to learn.</b> You already are, which is why this works.</li>
+    </ul></div>
+    <div class="card exp us reveal"><div class="tag">What you can expect from us</div><h3>The best partners possible.</h3><ul>
+      <li><b>Build your team.</b> The right editors, writers and designers.</li>
+      <li><b>Launch fast.</b> Our goal: your first video live in the first week of January.</li>
+      <li><b>Stay on top of everything.</b> Posting, getting every video ready, and feedback so you keep improving.</li>
+      <li><b>Be the best partners possible.</b> Your wins are our wins.</li>
+    </ul></div>
+  </div>
+</div></section>
+
 <!-- NEXT -->
 <section id="next"><div class="wrap">
-  <div class="kicker reveal" style="justify-content:center"><i></i>After the call<i></i></div>
+  <div class="kicker reveal" style="justify-content:center"><i></i>Let's go<i></i></div>
   <h2 class="reveal">2027 is <span class="grad">ours for the taking.</span></h2>
-  <p class="lede reveal" style="margin:18px auto 0">We'll turn your answers into a one-page brand guide for every editor, writer and designer on your team, so each video looks and feels like you.</p>
+  <p class="lede reveal" style="margin:18px auto 0">After the call we'll turn everything into a one-page brand guide for every editor, writer and designer on your team, so each video looks and feels like you.</p>
 </div></section>
 
 <footer>Zach Gordon × Visual Vortex · Private · Prepared December 2026</footer>
